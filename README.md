@@ -1,161 +1,175 @@
 # Portal de Admissões IMETRO
 
-Versão 1.0.0 — protótipo académico PHP/MySQL implementado para a disciplina de Programação Web I no IMETRO.
+Portal académico desenvolvido para a disciplina de Programação Web I. Este projecto reúne informação sobre cursos e admissões e demonstra, de ponta a ponta, uma pré-candidatura e a sua gestão administrativa.
 
-## Apresentação
+## A. Apresentação
 
-- **Instituição:** Instituto Tecnológico do Imetro (IMETRO)
-- **Disciplina:** Programação Web I
-- **Objectivo:** permitir a consulta pública da oferta educativa e a submissão de pré-candidaturas, além de disponibilizar um backoffice para gerir cursos, notícias, eventos e candidaturas.
-- **Tecnologias:** HTML5, CSS3, JavaScript, PHP 8.3, MySQL/MariaDB, Apache, Docker e Docker Compose.
+Quem procura estudar no IMETRO pode consultar os cursos, ler informações sobre o processo de admissão, acompanhar notícias e eventos e preencher uma pré-candidatura demonstrativa. A pré-candidatura fica guardada na base de dados local; não é enviada ao SISA nem substitui uma candidatura oficial.
 
-## Funcionalidades
+O administrador entra no backoffice para gerir cursos, notícias e eventos, consultar candidaturas e actualizar o estado de cada registo.
 
-- Página inicial, catálogo de cursos, detalhes de curso e contactos.
-- Processo de pré-candidatura em cinco etapas com validação, token CSRF e persistência em MariaDB.
-- Login administrativo protegido por sessão.
-- Dashboard e gestão de cursos, notícias, eventos e candidaturas.
-- Pesquisa e filtros de candidaturas e alteração do estado administrativo.
-- Design responsivo, JavaScript acessível e configuração Apache para bloquear ficheiros e directórios internos.
+## B. Tecnologias utilizadas
 
-## Estrutura
+| Tecnologia | Utilização neste projecto |
+|---|---|
+| HTML5 | Estrutura das páginas e dos formulários. |
+| CSS3 | Apresentação visual e adaptação a diferentes ecrãs. |
+| JavaScript | Interacções do menu, formulários e pré-candidatura. O projecto não depende de jQuery. |
+| PHP 8.3 | Páginas dinâmicas, validação e operações do backoffice. |
+| MariaDB 11 (compatível com MySQL) | Guarda cursos, notícias, eventos, administradores e candidaturas. |
+| Apache | Serve as páginas PHP e aplica as regras de acesso do projecto. |
+| Docker e Docker Compose V2 | Executam Apache/PHP e MariaDB sem instalação manual desses serviços. |
 
-- `public/`: páginas do portal público.
-- `admin/`: autenticação e backoffice administrativo.
-- `config/`: ligação PDO e funções comuns.
-- `database/imetro_admissions.sql`: criação das tabelas e dados demonstrativos.
-- `assets/css/`: folha de estilos responsiva.
-- `assets/js/`: interações públicas e administrativas.
-- `assets/images/`: logótipo institucional original e pastas reservadas a imagens oficiais.
-- `docs/IDENTIDADE_VISUAL_IMETRO.md`: valores observados no site institucional e fontes consultadas.
-- `docs/ASSET-MANIFEST.md`: inventário de imagens existentes e por fornecer.
-- `RELATORIO-VALIDACAO-FASE2.md`: registo de correcções e resultados de testes.
-- `RELATORIO_TECNICO_IMETRO.pdf`: relatório académico com arquitectura, funcionalidades, sitemap, testes, validação W3C e limitações.
-- `SITEMAP.svg`: mapa visual da navegação pública e administrativa.
-- `apache/portal-security.conf`: bloqueia o acesso HTTP a configurações, dados, ficheiros ocultos e documentação.
+## C. Requisitos
 
-O Apache do container aplica estas regras através do Dockerfile, mesmo quando o projecto é montado em `/var/www/html`. A configuração também impede a listagem de directórios e devolve HTTP 404 para `database/create-admin.php`.
+- Docker Desktop ou Docker Engine em execução.
+- Docker Compose V2, disponível pelo comando `docker compose`.
+- Um navegador actualizado.
+- Ligação à Internet na primeira execução, para descarregar as imagens Docker.
 
-## Instalação local
+Com Docker, não é necessário instalar PHP, Apache ou MySQL/MariaDB manualmente. A tipografia e os ícones carregados de serviços externos podem precisar de Internet no navegador.
 
-### Opção recomendada: Docker
+## D. Como instalar
 
-Requisitos:
+### 1. Descarregar e abrir o projecto
 
-- Docker Engine ou Docker Desktop iniciado.
-- Docker Compose V2 (`docker compose`).
-- Git opcional.
-- Ligação à Internet na primeira execução para descarregar as imagens PHP/Apache e MariaDB.
+Na página do repositório, escolha **Code > Download ZIP**, extraia o ficheiro e abra um terminal na pasta extraída, onde se encontram `compose.yaml` e `Dockerfile`.
 
-1. Descompacte o ZIP e abra um terminal na pasta principal `PORTAL_ADMISSOES_IMETRO_V1.0.0`.
-2. Na raiz do projecto, copie o exemplo:
+Também pode clonar o repositório:
 
-   ```sh
-   cp .env.example .env
-   ```
+```sh
+git clone https://github.com/victordirio/portal-admissoes-imetro.git
+cd portal-admissoes-imetro
+```
 
-3. Confirme as configurações demonstrativas em `.env`. `DB_PASSWORD` e `MARIADB_PASSWORD` têm de ser iguais. Use valores próprios em `MARIADB_ROOT_PASSWORD` e `ADMIN_PASSWORD`.
-4. Valide a configuração antes de iniciar:
+### 2. Criar e configurar o ambiente local
 
-   ```sh
-   docker compose config
-   ```
+Linux ou macOS:
 
-5. Construa e inicie os serviços:
+```sh
+cp .env.example .env
+```
 
-   ```sh
-   docker compose up -d --build
-   ./start.sh
-   ```
+Windows PowerShell:
 
-   `./start.sh` cria ou actualiza o administrador usando `ADMIN_*` e pode ser executado após os containers terem arrancado.
-6. Aguarde a saúde da base e confirme o estado:
+```powershell
+Copy-Item .env.example .env
+```
 
-   ```sh
-   docker compose ps
-   docker compose logs --tail=100 database
-   docker compose logs --tail=100 web
-   ```
+Abra `.env` num editor de texto. Para uma demonstração local, os valores do exemplo já permitem arrancar. Se alterar `DB_PASSWORD`, actualize `MARIADB_PASSWORD` para o mesmo valor. Defina também palavras-passe próprias para `MARIADB_ROOT_PASSWORD` e `ADMIN_PASSWORD`; a palavra-passe administrativa deve ter pelo menos 8 caracteres. Os valores do exemplo são apenas demonstrativos e não devem ser usados num servidor público.
 
-   Os serviços podem demorar alguns segundos após `docker compose up`. Não continue até que o container `database` esteja `healthy`.
+### 3. Validar e iniciar os serviços
 
-### Endereços e acesso
+Os comandos seguintes são iguais no terminal Linux/macOS e no Windows PowerShell:
 
-- Portal público: `http://127.0.0.1:8000/public/index.php`
-- Catálogo de cursos: `http://127.0.0.1:8000/public/cursos.php`
-- Pré-candidatura: `http://127.0.0.1:8000/public/precandidatura.php`
-- Backoffice/login: `http://127.0.0.1:8000/admin/login.php`
+```sh
+docker compose config -q
+docker compose up -d --build
+docker compose ps
+```
 
-No exemplo, as credenciais locais são exclusivamente demonstrativas:
+O primeiro comando valida a configuração sem imprimir os valores das variáveis. O segundo constrói a imagem da aplicação e inicia Apache/PHP e MariaDB. O serviço web aguarda que a verificação de saúde da base de dados passe.
 
-- **Administrador:** `admin@imetro.demo` / `change-this-admin-password`
-- **Administrador de demonstração:** `demo@imetro.demo` / `IMETRO-Demo-Only-2026`
+Na saída de `docker compose ps`, confirme que `database` está `healthy` e `web` está `running`. Se a base ainda estiver a inicializar, aguarde alguns segundos e consulte:
 
-Altere todas as palavras-passe antes de publicar o protótipo num ambiente partilhado. Nunca reutilize estas credenciais em produção.
+```sh
+docker compose logs --tail=50 database
+docker compose logs --tail=50 web
+```
 
-Para parar os serviços:
+### 4. Criar a conta administrativa
+
+Depois de `database` estar `healthy` e `web` estar `running`, execute:
+
+```sh
+docker compose exec -T web php database/create-admin.php
+```
+
+O script lê `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD` do `.env`, cria ou actualiza essa conta e, quando a demonstração está activa, cria também a conta demonstrativa. Pode voltar a executar o comando para actualizar a palavra-passe administrativa.
+
+## E. Inicialização da base de dados
+
+No primeiro arranque com um volume Docker vazio, a imagem MariaDB executa `database/imetro_admissions.sql`. Esse ficheiro cria as tabelas e insere três departamentos, treze cursos e registos demonstrativos de notícias e eventos. As notícias e os eventos que não representam informação institucional confirmada estão inactivos.
+
+A conta administrativa não é criada pelo SQL: é criada separadamente pelo comando `docker compose exec -T web php database/create-admin.php`, indicado acima. O Compose mantém os dados no volume `database_data`. Em arranques seguintes, o SQL de inicialização não é importado outra vez; os dados existentes são preservados. Para alterar a estrutura ou os dados de uma instalação existente, faça primeiro uma cópia de segurança e consulte as instruções em [`database/migrations/README.md`](database/migrations/README.md).
+
+## F. Acesso ao portal
+
+O Compose publica a aplicação na porta local **8000**, ligada apenas à própria máquina:
+
+- Portal público: <http://localhost:8000/public/index.php>
+- Backoffice: <http://localhost:8000/admin/index.php>
+- Autenticação administrativa: <http://localhost:8000/admin/login.php>
+- Cursos: <http://localhost:8000/public/cursos.php>
+- Pré-candidatura: <http://localhost:8000/public/precandidatura.php>
+
+## G. Credenciais demonstrativas
+
+Com o `.env.example` sem alterações e `SHOW_DEMO_CREDENTIALS=true`, ficam disponíveis localmente:
+
+| Conta | Email | Palavra-passe |
+|---|---|---|
+| Administrador configurado | `admin@imetro.demo` | `change-this-admin-password` |
+| Administrador de demonstração | `demo@imetro.demo` | `IMETRO-Demo-Only-2026` |
+
+São credenciais públicas, destinadas exclusivamente à demonstração académica local. Altere-as antes de qualquer utilização partilhada e nunca as reutilize em produção. Se mudar os valores no `.env`, volte a executar o comando de criação da conta.
+
+## H. Funcionalidades disponíveis
+
+**Portal público**
+
+- Consulta e pesquisa de licenciaturas e respectivos detalhes.
+- Informação sobre o processo de admissão e documentação institucional.
+- Pré-candidatura demonstrativa, com validação e gravação local.
+- Consulta de notícias e eventos publicados.
+- Contactos institucionais e ligações para serviços externos.
+
+**Backoffice**
+
+- Autenticação administrativa protegida por sessão.
+- Criação, edição, publicação e remoção de cursos.
+- Gestão de notícias e eventos.
+- Consulta e pesquisa de candidaturas.
+- Actualização do estado das candidaturas.
+
+## I. Encerrar e voltar a iniciar
+
+Para parar os containers sem apagar os dados:
 
 ```sh
 docker compose down
 ```
 
-Para apagar também os dados locais da base:
-
-```sh
-docker compose down -v
-```
-
-> `docker compose down -v` elimina permanentemente os dados do volume local MariaDB. Não execute se precisar conservar as pré-candidaturas.
-
-Para reiniciar e consultar os logs:
+Para voltar a iniciar os serviços:
 
 ```sh
 docker compose up -d
-docker compose logs -f
+docker compose ps
 ```
 
-### Solução de problemas
+`docker compose down -v` também remove o volume `database_data` e apaga os dados locais da base de dados. Só o execute se pretender começar de novo e não precisar das candidaturas guardadas.
 
-- **Porta 8000 ocupada:** interrompa o processo que usa a porta ou altere `127.0.0.1:8000:80` no `compose.yaml` para outra porta local, por exemplo `127.0.0.1:8080:80`.
-- **Docker não iniciado:** inicie Docker Engine/Docker Desktop e repita `docker compose ps`.
-- **MariaDB ainda indisponível:** aguarde o estado `healthy`, depois execute `docker compose logs database`.
-- **Erro de ligação MySQL:** confirme que `DB_PASSWORD` e `MARIADB_PASSWORD` são iguais e recrie os containers após corrigir `.env`.
-- **Credenciais administrativas inválidas:** confirme `ADMIN_EMAIL` e `ADMIN_PASSWORD` em `.env`, recrie o administrador com `docker compose exec -T web php database/create-admin.php` e faça logout/login novamente.
-- **Falha na inicialização:** execute `docker compose down`, `docker compose up -d --build` e consulte `docker compose logs`.
-- **Ambiente demonstrativo novo:** execute `docker compose down -v` apenas após confirmar que não deseja conservar os dados locais e depois repita `docker compose up -d --build`.
+## J. Solução de problemas
 
-### Base de dados já existente
+- **O Docker não está iniciado:** abra o Docker Desktop ou inicie o Docker Engine e repita `docker compose ps`.
+- **A porta 8000 está ocupada:** em `compose.yaml`, altere apenas a porta do lado esquerdo de `127.0.0.1:8000:80`, por exemplo para `127.0.0.1:8080:80`. Volte a executar `docker compose up -d` e use `http://localhost:8080`.
+- **A base de dados ainda está a inicializar:** aguarde que `database` fique `healthy` em `docker compose ps`; consulte `docker compose logs --tail=100 database`.
+- **Erro de ligação à base de dados:** confirme que `DB_PASSWORD` e `MARIADB_PASSWORD` têm o mesmo valor em `.env`. Se alterar o ficheiro, recrie os serviços com `docker compose up -d`.
+- **Erro de autenticação:** confirme `ADMIN_EMAIL` e `ADMIN_PASSWORD` em `.env` e execute novamente `docker compose exec -T web php database/create-admin.php`.
+- **Um container termina ou não inicia:** consulte `docker compose ps -a` e `docker compose logs --tail=100`. Depois de corrigir a causa, tente `docker compose up -d --build`.
+- **Precisa de reinicializar os dados:** `docker compose down -v` elimina as candidaturas e os restantes dados do volume. Faça uma cópia antes se precisar deles.
 
-O ficheiro `database/imetro_admissions.sql` só é importado automaticamente quando o volume MariaDB é criado pela primeira vez. Para instalações existentes, faça primeiro uma cópia de segurança e reveja `database/migrations/2026-12-01-align-institutional-content.sql`. A migração não elimina cursos nem pré-candidaturas: desactiva apenas os registos demonstrativos identificados e acrescenta os cursos institucionais em falta.
+## K. Documentação adicional
 
-### Execução sem Docker
+- [Relatório técnico (PDF)](docs/relatorios/RELATORIO_TECNICO_IMETRO.pdf)
+- [Sitemap do portal](docs/arquitetura/SITEMAP.svg)
+- [Descrição do produto](docs/arquitetura/PRODUCT.md)
+- [Design do portal](docs/design/DESIGN.md)
+- [Identidade visual](docs/design/IDENTIDADE_VISUAL_IMETRO.md)
+- [Inventário de imagens](docs/design/ASSET-MANIFEST.md)
+- [Relatório de validação da Fase 2](docs/auditorias/RELATORIO-VALIDACAO-FASE2.md)
+- [Instruções de migração da base de dados](database/migrations/README.md)
 
-Instale PHP 8.3 com `pdo_mysql` e `mbstring`, e MySQL/MariaDB. Configure no ambiente do PHP `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`. O utilizador SQL precisa de poder criar a base `imetro_admissions` definida no ficheiro. Importe `database/imetro_admissions.sql`, crie a conta através da CLI com `php database/create-admin.php` e sirva a raiz do projecto com `php -S localhost:8000`. No Docker Compose, a criação é executada por `./start.sh` ou manualmente com `docker compose exec -T web php database/create-admin.php`. O script de criação administrativa recusa pedidos HTTP.
+## Segurança e ficheiros locais
 
-## Backoffice
-
-- `admin/login.php`: autenticação de administradores.
-- `admin/index.php`: indicadores e últimas pré-candidaturas.
-- `admin/cursos.php`: criar, editar, remover e publicar/despublicar cursos.
-- `admin/noticias.php`: criar, editar, remover e publicar/despublicar notícias.
-- `admin/eventos.php`: criar, editar, remover e publicar/despublicar eventos.
-- `admin/candidaturas.php`: pesquisar, filtrar por curso e alterar o estado administrativo.
-
-As operações administrativas requerem sessão autenticada e token CSRF. As submissões e conteúdos deste protótipo são demonstrativos.
-
-## Conta administrativa demonstrativa
-
-- URL: `http://localhost:8000/admin/login.php`
-- Configure `ADMIN_EMAIL` e `ADMIN_PASSWORD` no ficheiro `.env`.
-- Execute `./start.sh` para criar ou actualizar a conta local.
-
-Altere todas as palavras-passe antes de publicar o protótipo num ambiente partilhado.
-
-## Identificação académica pendente
-
-Os dados seguintes ainda não constam da documentação e devem ser confirmados pelo grupo antes da submissão ao professor:
-
-- Nome completo dos estudantes: `Por confirmar`
-- Grupo: `Por confirmar`
-- Turma: `Por confirmar`
-- Período lectivo: `Por confirmar`
+O ficheiro `.env` contém configurações locais e está excluído do Git e do contexto Docker; não o partilhe nem o adicione ao repositório. O ficheiro versionado `.env.example` contém apenas valores demonstrativos. Antes de publicar o portal num servidor, configure credenciais próprias, desactive as credenciais de demonstração e reveja a configuração de produção.
