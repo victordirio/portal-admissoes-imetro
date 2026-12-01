@@ -1,6 +1,6 @@
 <aside class="admin-sidebar">
   <a class="admin-brand" href="/admin/index.php" aria-label="IMETRO, painel administrativo">
-    <img src="/assets/images/identidade/logo-imetro-original.png" alt="">
+    <img src="/assets/images/identidade/logo-imetro-original.png" alt="" width="283" height="235">
     <span><strong>IMETRO</strong><small>Backoffice</small></span>
   </a>
   <nav aria-label="Navegação administrativa">
