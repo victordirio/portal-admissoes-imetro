@@ -166,6 +166,16 @@ th { background: #f1eee4; color: var(--blue-950); }
 .login-brand { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; color: var(--blue-950); font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
 .login-brand img { width: 54px; height: 54px; object-fit: contain; }
 .login-box h1 { margin: 0 0 1.25rem; color: var(--blue-950); font-family: var(--font-display); font-size: 1.8rem; }
+.demo-credentials { margin-top: 1.5rem; padding: 1rem; border: 1px solid #cbdced; border-radius: 8px; background: #f1f7fc; color: var(--blue-950); }
+.demo-credentials h2 { display: flex; align-items: center; gap: .55rem; margin: 0 0 .85rem; font-family: var(--font-display); font-size: 1.1rem; line-height: 1.3; }
+.demo-credentials-icon { display: inline-grid; flex: 0 0 1.3rem; width: 1.3rem; height: 1.3rem; place-items: center; border-radius: 50%; background: var(--blue-800); color: var(--white); font: 700 .85rem/1 var(--font-body); }
+.demo-credential { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .2rem .5rem; padding: .55rem 0; border-top: 1px solid #dce7f1; }
+.demo-credential-label { grid-column: 1 / -1; color: var(--muted); font-size: .75rem; font-weight: 600; }
+.demo-credential-value { min-width: 0; overflow-wrap: anywhere; font-size: .88rem; font-weight: 600; }
+.demo-copy-button { padding: .35rem .65rem; border: 1px solid #b8cce0; border-radius: 5px; background: var(--white); color: var(--blue-800); cursor: pointer; font-size: .78rem; font-weight: 600; }
+.demo-copy-button:hover { background: #e4eff8; }
+.demo-credentials-note { margin: .75rem 0 0; color: var(--muted); font-size: .75rem; line-height: 1.5; }
+.demo-copy-status { min-height: 1.2em; margin: .25rem 0 0; color: var(--blue-800); font-size: .75rem; }
 
 @media (max-width: 800px) {
   .container { width: min(100% - 28px, 1120px); }
