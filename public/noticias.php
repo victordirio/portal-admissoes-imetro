@@ -10,6 +10,24 @@ require_once __DIR__ . '/includes/header.php';
   <section class="section"><div class="container">
     <?php if(!empty($dbError)): ?><div class="alert alert-error"><?=e($dbError)?></div><?php endif; ?>
     <div class="notice"><p>Os comunicados apresentados nesta página são geridos no backoffice do protótipo. Confirme datas, requisitos e editais nos canais institucionais antes de tomar decisões.</p><p><a href="<?= e(portal_url('institutional')) ?>" target="_blank" rel="noopener noreferrer">Consultar o site institucional</a> · <a href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">Abrir o SISA</a></p></div>
+    <h2>Destaques institucionais</h2>
+    <p class="section-intro">Fotografias de eventos e iniciativas académicas do IMETRO.</p>
+    <div class="photo-grid photo-grid-two">
+      <figure class="photo-feature">
+        <picture>
+          <source srcset="/assets/images/fotografias/evento-conferencia.webp" type="image/webp">
+          <img src="/imagens/eventos/evento-conferencia.jpg" alt="Conferência realizada no IMETRO." width="2048" height="1365" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Conferência no IMETRO</figcaption>
+      </figure>
+      <figure class="photo-feature">
+        <picture>
+          <source srcset="/assets/images/fotografias/noticia-projeto-institucional.webp" type="image/webp">
+          <img src="/imagens/noticias/noticia-projeto-institucional.jpg" alt="Projecto institucional do IMETRO." width="2048" height="2048" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Projecto institucional</figcaption>
+      </figure>
+    </div>
     <h2>Publicações do portal</h2>
     <div class="news-grid">
       <?php foreach($news as $item): ?>
