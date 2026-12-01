@@ -39,4 +39,33 @@
       if (!window.confirm(element.dataset.confirm)) event.preventDefault();
     });
   });
+
+  const copyStatus = document.querySelector(".demo-copy-status");
+  document.querySelectorAll("[data-copy-credential]").forEach(function (button) {
+    button.addEventListener("click", async function () {
+      const target = document.getElementById(button.dataset.copyTarget);
+      if (!target || !copyStatus) return;
+
+      try {
+        const value = target.textContent.trim();
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const temporaryInput = document.createElement("textarea");
+          temporaryInput.value = value;
+          temporaryInput.setAttribute("readonly", "");
+          temporaryInput.style.position = "fixed";
+          temporaryInput.style.opacity = "0";
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+          const copied = document.execCommand("copy");
+          temporaryInput.remove();
+          if (!copied) throw new Error("Clipboard access was denied.");
+        }
+        copyStatus.textContent = "Credencial copiada.";
+      } catch {
+        copyStatus.textContent = "Não foi possível copiar automaticamente. Seleccione e copie a credencial.";
+      }
+    });
+  });
 })();

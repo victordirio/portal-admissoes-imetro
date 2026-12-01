@@ -17,6 +17,9 @@ services:
       ADMIN_NAME: ${ADMIN_NAME:-Administrador Local}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@imetro.demo}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Defina ADMIN_PASSWORD no ficheiro .env}
+      SHOW_DEMO_CREDENTIALS: ${SHOW_DEMO_CREDENTIALS:-false}
+      DEMO_ADMIN_EMAIL: ${DEMO_ADMIN_EMAIL:-}
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-}
     depends_on:
       database:
         condition: service_healthy

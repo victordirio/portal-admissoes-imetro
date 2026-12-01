@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__.'/../config/bootstrap.php';
 if(is_admin()){header('Location: /admin/index.php');exit;}
+$demoCredentials=demo_admin_credentials();
 $error='';
 if($_SERVER['REQUEST_METHOD']==='POST'){
  verify_csrf();
@@ -14,5 +15,23 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 <main class="login-page"><section class="login-box"><div class="login-brand"><img src="/assets/images/identidade/logo-imetro-original.png" alt="" width="283" height="235"><span>IMETRO</span></div><h1>Área administrativa</h1>
 <?php if($error):?><div class="alert alert-error"><?=e($error)?></div><?php endif;?>
 <form method="post"><?=csrf_field()?><div style="margin-bottom:1rem"><label for="email">Email</label><input id="email" name="email" type="email" required></div><div style="margin-bottom:1rem"><label for="password">Palavra-passe</label><input id="password" name="password" type="password" required></div><button class="button button-primary" type="submit">Entrar</button></form>
+<?php if($demoCredentials):?>
+<aside class="demo-credentials" aria-labelledby="demo-credentials-title">
+  <h2 id="demo-credentials-title"><span class="demo-credentials-icon" aria-hidden="true">i</span>Credenciais de Demonstração</h2>
+  <div class="demo-credential">
+    <span class="demo-credential-label">Email</span>
+    <span class="demo-credential-value" id="demo-admin-email"><?=e($demoCredentials['email'])?></span>
+    <button class="demo-copy-button" type="button" data-copy-credential data-copy-target="demo-admin-email" aria-label="Copiar email demonstrativo">Copiar</button>
+  </div>
+  <div class="demo-credential">
+    <span class="demo-credential-label">Palavra-passe</span>
+    <span class="demo-credential-value" id="demo-admin-password"><?=e($demoCredentials['password'])?></span>
+    <button class="demo-copy-button" type="button" data-copy-credential data-copy-target="demo-admin-password" aria-label="Copiar palavra-passe demonstrativa">Copiar</button>
+  </div>
+  <p class="demo-credentials-note">Estas credenciais destinam-se exclusivamente à demonstração académica.</p>
+  <p class="demo-copy-status" role="status" aria-live="polite"></p>
+</aside>
+<?php endif;?>
 <p style="font-size:.78rem;color:#5d6472">Área reservada a administradores autorizados.</p></section></main>
+<script src="/assets/js/app.js" defer></script>
 </body></html>

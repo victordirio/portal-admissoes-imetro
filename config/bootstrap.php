@@ -66,6 +66,30 @@ function is_admin(): bool
     return !empty($_SESSION['administrator']);
 }
 
+function demo_admin_credentials(): ?array
+{
+    $enabled = strtolower(trim((string) (getenv('SHOW_DEMO_CREDENTIALS') ?: ''))) === 'true';
+    $environment = strtolower(trim((string) (getenv('APP_ENV') ?: 'development')));
+    $email = trim((string) (getenv('DEMO_ADMIN_EMAIL') ?: ''));
+    $password = (string) (getenv('DEMO_ADMIN_PASSWORD') ?: '');
+    $adminEmail = trim((string) (getenv('ADMIN_EMAIL') ?: ''));
+    $adminPassword = (string) (getenv('ADMIN_PASSWORD') ?: '');
+
+    if (
+        !$enabled ||
+        in_array($environment, ['prod', 'production'], true) ||
+        !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+        !str_ends_with(strtolower($email), '@imetro.demo') ||
+        strlen($password) < 16 ||
+        strcasecmp($email, $adminEmail) === 0 ||
+        ($adminPassword !== '' && hash_equals($adminPassword, $password))
+    ) {
+        return null;
+    }
+
+    return ['email' => $email, 'password' => $password];
+}
+
 function require_admin(): void
 {
     if (!is_admin()) {

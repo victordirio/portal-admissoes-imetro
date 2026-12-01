@@ -43,6 +43,8 @@ Requisitos: Docker Engine/Desktop com Docker Compose v2 e acesso à Internet na 
 
 4. Abra `http://localhost:8000/public/index.php`. A administração fica em `http://localhost:8000/admin/login.php`, usando `ADMIN_EMAIL` e `ADMIN_PASSWORD` configurados no `.env`.
 
+   No exemplo, o acesso demonstrativo (`DEMO_ADMIN_EMAIL` e `DEMO_ADMIN_PASSWORD`) é público e criado separadamente. `SHOW_DEMO_CREDENTIALS=true` apresenta-o apenas fora de produção; defina-o como `false` e `APP_ENV=production` em ambientes institucionais. Nunca reutilize as credenciais de demonstração em produção.
+
 Para parar os serviços:
 
 ```sh
