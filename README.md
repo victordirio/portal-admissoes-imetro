@@ -10,7 +10,8 @@ Protótipo académico PHP/MySQL implementado segundo a especificação fornecida
 - `database/imetro_admissions.sql`: criação das tabelas e dados demonstrativos.
 - `assets/css/`: folha de estilos responsiva.
 - `assets/js/`: interações públicas e administrativas.
-- `RELATORIO-VALIDACAO-FASE2.md` e `RELATORIO_TECNICO_IMETRO.pdf`: resultados da auditoria e validação.
+- `RELATORIO-VALIDACAO-FASE2.md`: registo de correcções e resultados de testes.
+- `RELATORIO_TECNICO_IMETRO.pdf`: relatório académico com arquitectura, funcionalidades, sitemap, testes, validação W3C e limitações.
 - `SITEMAP.svg`: mapa visual da navegação pública e administrativa.
 - `apache/portal-security.conf`: bloqueia o acesso HTTP a configurações, dados, ficheiros ocultos e documentação.
 
