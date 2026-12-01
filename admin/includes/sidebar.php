@@ -1,5 +1,8 @@
 <aside class="admin-sidebar">
-  <div><strong>IMETRO · Backoffice</strong></div>
+  <a class="admin-brand" href="/admin/index.php" aria-label="IMETRO, painel administrativo">
+    <img src="/assets/images/identidade/logo-imetro-original.png" alt="">
+    <span><strong>IMETRO</strong><small>Backoffice</small></span>
+  </a>
   <nav aria-label="Navegação administrativa">
     <a href="/admin/index.php">Dashboard</a>
     <a href="/admin/cursos.php">Cursos</a>

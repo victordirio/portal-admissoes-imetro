@@ -9,12 +9,13 @@ require_once __DIR__ . '/includes/header.php';
   <header class="page-hero"><div class="container"><h1>Notícias e comunicados</h1></div></header>
   <section class="section"><div class="container">
     <?php if(!empty($dbError)): ?><div class="alert alert-error"><?=e($dbError)?></div><?php endif; ?>
-    <h2>Comunicados publicados</h2>
+    <div class="notice"><p>Os comunicados apresentados nesta página são geridos no backoffice do protótipo. Confirme datas, requisitos e editais nos canais institucionais antes de tomar decisões.</p><p><a href="<?= e(portal_url('institutional')) ?>" target="_blank" rel="noopener noreferrer">Consultar o site institucional</a> · <a href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">Abrir o SISA</a></p></div>
+    <h2>Publicações do portal</h2>
     <div class="news-grid">
       <?php foreach($news as $item): ?>
-        <article class="news-card"><time datetime="<?=e($item['publication_date'])?>"><?=e(date('d/m/Y',strtotime($item['publication_date'])) )?></time><h2 style="font-size:1.25rem"><?=e($item['title'])?></h2><p><?=e($item['summary'])?></p></article>
+        <article class="news-card"><time datetime="<?=e($item['publication_date'])?>"><?=e(date('d/m/Y',strtotime($item['publication_date'])) )?></time><h2><?=e($item['title'])?></h2><p><?=e($item['summary'])?></p></article>
       <?php endforeach; ?>
-      <?php if(!$news): ?><article class="news-card"><time datetime="2026-12-01">01/12/2026</time><h2 style="font-size:1.25rem">Inscrições para 2026/2027</h2><p>Consulte as informações gerais do processo demonstrativo.</p></article><?php endif; ?>
+      <?php if(!$news): ?><p>Não existem publicações activas no portal neste momento. Consulte as ligações institucionais acima para informações oficiais.</p><?php endif; ?>
     </div>
   </div></section>
 </main>

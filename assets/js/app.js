@@ -8,6 +8,14 @@
       toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
     });
 
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a") && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Abrir menu");
+      }
+    });
+
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && nav.classList.contains("open")) {
         nav.classList.remove("open");

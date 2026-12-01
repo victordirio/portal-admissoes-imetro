@@ -1,114 +1,90 @@
 <?php
 require_once __DIR__ . '/../config/bootstrap.php';
 $pageTitle = 'Início';
-
-try {
-    $courses = db()->query("SELECT c.*, d.name department FROM courses c JOIN departments d ON d.id=c.department_id WHERE c.status='active' ORDER BY c.created_at DESC LIMIT 3")->fetchAll();
-    $news = db()->query("SELECT * FROM news WHERE status='active' ORDER BY publication_date DESC LIMIT 3")->fetchAll();
-    $events = db()->query("SELECT * FROM events WHERE status='active' ORDER BY event_date ASC LIMIT 3")->fetchAll();
-} catch (PDOException $exception) {
-    $dbError = 'A base de dados ainda não foi configurada. Importe database/imetro_admissions.sql.';
-    $courses = [];
-    $news = [];
-    $events = [];
-}
+$catalog = require __DIR__ . '/../config/catalog.php';
 require_once __DIR__ . '/includes/header.php';
 ?>
 <main id="conteudo">
-  <?php if (!empty($dbError)): ?><div class="container alert alert-error"><?= e($dbError) ?></div><?php endif; ?>
   <section class="hero">
     <div class="container hero-grid">
-      <div>
-        <h1>Comece aqui o seu percurso académico.</h1>
-        <p>Consulte a oferta formativa, conheça os requisitos e faça uma pré-candidatura demonstrativa ao IMETRO.</p>
+      <div class="hero-copy">
+        <h1>Licenciaturas no IMETRO, em Luanda</h1>
+        <p>O site institucional apresenta 13 licenciaturas. A inscrição oficial de candidatos é feita através do SISA.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="/public/precandidatura.php">Fazer pré-candidatura</a>
-          <a class="button button-secondary" href="/public/cursos.php">Explorar cursos</a>
+          <a class="button button-primary" href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">Iniciar inscrição no SISA</a>
+          <a class="button button-secondary" href="/public/cursos.php">Consultar licenciaturas</a>
         </div>
-        <p class="demo-note">Protótipo académico · não representa uma candidatura oficial ao IMETRO.</p>
+        <p class="demo-note">O formulário deste portal é demonstrativo e não substitui uma inscrição oficial.</p>
+        <a class="hero-demo-link" href="/public/precandidatura.php">Testar a pré-candidatura demonstrativa</a>
       </div>
-      <aside class="calendar-card" aria-label="Datas importantes">
-        <h2>Próximas datas</h2>
-        <?php foreach ($events as $event): ?>
-          <div class="date-row">
-            <strong><?= e(date('d', strtotime($event['event_date']))) ?></strong>
-            <span><b><?= e(date('m/Y', strtotime($event['event_date']))) ?></b><br><?= e($event['title']) ?></span>
-          </div>
-        <?php endforeach; ?>
-        <?php if (!$events): ?>
-          <div class="date-row"><strong>12</strong><span><b>02/2027</b><br>Sessão de informações</span></div>
-          <div class="date-row"><strong>20</strong><span><b>03/2027</b><br>Prazo demonstrativo</span></div>
-        <?php endif; ?>
+      <aside class="hero-reference" aria-label="Logótipo do IMETRO">
+        <img src="/assets/images/identidade/logo-imetro-original.png" alt="" width="283" height="235">
       </aside>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="licenciaturas" aria-labelledby="courses-title">
     <div class="container">
       <div class="section-title-row">
-        <h2>Cursos em destaque</h2>
-        <a class="button button-secondary" href="/public/cursos.php">Ver todos os cursos</a>
+        <div>
+          <h2 id="courses-title">Licenciaturas</h2>
+          <p class="section-intro">Catálogo organizado pelas designações e áreas apresentadas nas fontes institucionais consultadas.</p>
+        </div>
+        <a class="text-link" href="/public/cursos.php">Ver catálogo completo</a>
       </div>
       <div class="course-grid">
-        <?php foreach ($courses as $course): ?>
+        <?php foreach ($catalog as $course): ?>
           <article class="course-card">
-            <span class="department"><?= e($course['department']) ?></span>
+            <span class="course-icon" aria-hidden="true"><i class="fa-solid <?= e($course['icon']) ?>"></i></span>
             <h3><?= e($course['name']) ?></h3>
-            <p><?= e(mb_strimwidth($course['description'], 0, 110, '...')) ?></p>
-            <a href="/public/curso.php?id=<?= (int) $course['id'] ?>">Ver curso →</a>
+            <p class="department"><?= e($course['department']) ?></p>
+            <div class="course-links">
+              <a href="/public/curso.php?slug=<?= e($course['slug']) ?>">Ver curso</a>
+              <a href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">Inscrição oficial</a>
+            </div>
           </article>
         <?php endforeach; ?>
-        <?php if (!$courses): ?>
-          <?php foreach ([['Engenharias','Engenharia Informática'],['Gestão e Economia','Gestão de Empresas'],['Tecnologias','Redes e Sistemas Informáticos']] as $item): ?>
-            <article class="course-card">
-              <span class="department"><?= e($item[0]) ?></span>
-              <h3><?= e($item[1]) ?></h3>
-              <p>Informação académica demonstrativa disponível após configurar a base de dados.</p>
-              <a href="/public/cursos.php">Ver curso →</a>
-            </article>
-          <?php endforeach; ?>
-        <?php endif; ?>
       </div>
     </div>
   </section>
 
-  <section class="section" style="background:#fff">
+  <section class="section section-muted" id="processo" aria-labelledby="process-title">
     <div class="container">
-      <div class="section-title-row"><h2>Como funciona</h2></div>
+      <h2 id="process-title">Processo de admissão</h2>
+      <p class="section-intro">Consulte sempre os canais oficiais para confirmar os passos e condições em vigor.</p>
       <div class="steps">
-        <article class="step"><strong>1</strong><h3>Consulte</h3><p>Leia os requisitos e escolha um curso.</p></article>
-        <article class="step"><strong>2</strong><h3>Prepare</h3><p>Reúna os dados académicos necessários.</p></article>
-        <article class="step"><strong>3</strong><h3>Candidate-se</h3><p>Complete a pré-candidatura em cinco etapas.</p></article>
-        <article class="step"><strong>4</strong><h3>Receba referência</h3><p>Guarde o número demonstrativo gerado.</p></article>
+        <article class="step"><strong>1</strong><h3>Escolha uma licenciatura</h3><p>Consulte as designações e as áreas do catálogo.</p></article>
+        <article class="step"><strong>2</strong><h3>Leia os documentos oficiais</h3><p>Consulte o edital e o manual do exame de acesso.</p></article>
+        <article class="step"><strong>3</strong><h3>Inscreva-se no SISA</h3><p>O SISA é o canal oficial de inscrição indicado pelo IMETRO.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="documentos" aria-labelledby="documents-title">
     <div class="container">
-      <div class="section-title-row"><h2>Últimos comunicados</h2><a href="/public/noticias.php">Todas as notícias</a></div>
-      <div class="news-grid">
-        <?php foreach ($news as $item): ?>
-          <article class="news-card">
-            <time datetime="<?= e($item['publication_date']) ?>"><?= e(date('d/m/Y', strtotime($item['publication_date']))) ?></time>
-            <h3><?= e($item['title']) ?></h3>
-            <p><?= e($item['summary']) ?></p>
-          </article>
-        <?php endforeach; ?>
-        <?php if (!$news): ?>
-          <article class="news-card"><time>01/12/2026</time><h3>Inscrições 2026/2027</h3><p>Calendário demonstrativo do processo de admissão.</p></article>
-          <article class="news-card"><time>25/11/2026</time><h3>Novo catálogo de cursos</h3><p>Conheça a oferta formativa académica fictícia.</p></article>
-        <?php endif; ?>
+      <h2 id="documents-title">Editais e documentos</h2>
+      <p class="section-intro">As ligações abaixo são as publicadas no site institucional. Consulte a página de origem para confirmar a validade e o ano lectivo.</p>
+      <div class="resource-list">
+        <a class="resource-card" href="http://www.imetroangola.com/Editaldoexame.pdf" target="_blank" rel="noopener noreferrer">
+          <i class="fa-regular fa-file-lines" aria-hidden="true"></i><span><strong>Edital do exame de acesso</strong><small>PDF no site institucional; ano lectivo não confirmado nesta página.</small></span>
+        </a>
+        <a class="resource-card" href="http://www.imetroangola.com/manualdoexame.pdf" target="_blank" rel="noopener noreferrer">
+          <i class="fa-regular fa-file-pdf" aria-hidden="true"></i><span><strong>Manual do exame</strong><small>Material oficial ligado a partir do site institucional.</small></span>
+        </a>
+        <a class="resource-card" href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span><strong>Inscrição online no SISA</strong><small>Canal oficial de inscrição para candidatos.</small></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section" style="background:#fff">
+  <section class="section section-muted" id="perguntas" aria-labelledby="faq-title">
     <div class="container faq-list">
-      <h2>Perguntas frequentes</h2>
-      <details><summary>A pré-candidatura é oficial?</summary><p>Não. Este projecto académico recebe dados apenas para demonstração e não valida uma candidatura perante o IMETRO.</p></details>
-      <details><summary>Preciso carregar documentos?</summary><p>Não. Nesta versão não existem pagamentos ou carregamento de documentos.</p></details>
-      <details><summary>Posso candidatar-me sem conta?</summary><p>Sim. O protótipo não exige autenticação de candidatos.</p></details>
+      <h2 id="faq-title">Perguntas frequentes</h2>
+      <details><summary>Este formulário é uma inscrição oficial?</summary><p>Não. A pré-candidatura deste portal é demonstrativa. Para a inscrição oficial, utilize o <a href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">SISA</a>.</p></details>
+      <details><summary>Quais são os requisitos e as datas para 2026/2027?</summary><p>Não foi confirmada nesta página uma lista vigente de requisitos ou um calendário para 2026/2027. Consulte o edital e o SISA antes de agir.</p></details>
+      <details><summary>Onde encontro o manual e o edital?</summary><p>As ligações publicadas pelo IMETRO estão na secção <a href="#documentos">Editais e documentos</a>.</p></details>
+      <details><summary>Como posso contactar o IMETRO?</summary><p>Consulte os contactos institucionais na página de <a href="/public/contactos.php">Contactos</a>.</p></details>
     </div>
   </section>
 </main>

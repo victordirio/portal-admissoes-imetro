@@ -1,28 +1,31 @@
 <?php
 require_once __DIR__ . '/../config/bootstrap.php';
 $pageTitle='Processo de admissão';
-try{$events=db()->query("SELECT * FROM events WHERE status='active' ORDER BY event_date ASC")->fetchAll();}
-catch(PDOException $exception){$events=[];$dbError='Não foi possível carregar o calendário.';}
 require_once __DIR__ . '/includes/header.php';
 ?>
 <main id="conteudo">
   <header class="page-hero"><div class="container"><h1>Processo de admissão</h1></div></header>
   <section class="section"><div class="container">
-    <h2>Requisitos gerais</h2>
-    <p>Ter concluído o ensino médio, apresentar dados académicos válidos e escolher um curso disponível.</p>
-    <h2>Documentação demonstrativa</h2>
-    <ul><li>Identificação pessoal</li><li>Certificado do ensino médio</li><li>Dados de contacto</li><li>Comprovativo académico, quando exigido pelo curso</li></ul>
-    <h2>Etapas</h2>
-    <div class="steps">
-      <article class="step"><strong>1</strong><h3>Verificação</h3><p>Confirme os requisitos gerais.</p></article>
-      <article class="step"><strong>2</strong><h3>Escolha</h3><p>Selecione o curso pretendido.</p></article>
-      <article class="step"><strong>3</strong><h3>Pré-candidatura</h3><p>Preencha os dados no portal.</p></article>
-      <article class="step"><strong>4</strong><h3>Confirmação</h3><p>Guarde a referência demonstrativa.</p></article>
+    <p class="section-intro">A inscrição oficial indicada pelo IMETRO é realizada no SISA. Este portal não substitui esse sistema.</p>
+    <div class="notice">
+      <strong>Datas e requisitos para 2026/2027 por confirmar</strong>
+      <p>Não utilize taxas, datas ou requisitos de páginas antigas como informação válida para o ano lectivo actual. Confirme cada condição no edital e no SISA antes de iniciar a inscrição.</p>
     </div>
-    <h2 style="margin-top:3rem">Calendário demonstrativo</h2>
-    <div class="table-wrap"><table><thead><tr><th>Marco</th><th>Data</th><th>Observação</th></tr></thead><tbody>
-      <?php foreach($events as$event):?><tr><td><?=e($event['title'])?></td><td><time datetime="<?=e($event['event_date'])?>"><?=e(date('d/m/Y',strtotime($event['event_date'])))?></time></td><td><?=e($event['location'])?></td></tr><?php endforeach;?>
-    </tbody></table></div>
+    <h2 id="documentos">Documentos e inscrição</h2>
+    <div class="resource-list">
+      <a class="resource-card" href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span><strong>Inscrição online no SISA</strong><small>Canal oficial indicado pelo site institucional.</small></span>
+      </a>
+      <a class="resource-card" href="http://www.imetroangola.com/Editaldoexame.pdf" target="_blank" rel="noopener noreferrer">
+        <i class="fa-regular fa-file-lines" aria-hidden="true"></i><span><strong>Edital do exame de acesso</strong><small>Ligação oficial; confirme no documento o ano lectivo e a validade.</small></span>
+      </a>
+      <a class="resource-card" href="http://www.imetroangola.com/manualdoexame.pdf" target="_blank" rel="noopener noreferrer">
+        <i class="fa-regular fa-file-pdf" aria-hidden="true"></i><span><strong>Manual do exame</strong><small>Material ligado a partir do site institucional.</small></span>
+      </a>
+    </div>
+    <h2>Pré-candidatura demonstrativa</h2>
+    <p>O formulário local serve apenas para demonstrar um fluxo de cinco etapas. Não constitui uma candidatura, não envia dados ao IMETRO ou ao SISA e não confirma uma vaga.</p>
+    <a class="button button-secondary" href="/public/precandidatura.php">Testar o formulário demonstrativo</a>
   </div></section>
 </main>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
