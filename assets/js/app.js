@@ -1,0 +1,34 @@
+(function () {
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.querySelector(".main-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Abrir menu");
+        toggle.focus();
+      }
+    });
+  }
+
+  const filters = document.querySelectorAll("[data-filter]");
+  filters.forEach(function (filter) {
+    filter.addEventListener("change", function () {
+      const form = document.querySelector("#course-filter");
+      if (form) form.submit();
+    });
+  });
+
+  document.querySelectorAll("[data-confirm]").forEach(function (element) {
+    element.addEventListener("click", function (event) {
+      if (!window.confirm(element.dataset.confirm)) event.preventDefault();
+    });
+  });
+})();

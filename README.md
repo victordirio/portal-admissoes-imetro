@@ -1,0 +1,74 @@
+# Portal de Admissões IMETRO
+
+Protótipo académico PHP/MySQL implementado segundo a especificação fornecida.
+
+## Estrutura
+
+- `public/`: páginas do portal público.
+- `admin/`: autenticação e backoffice administrativo.
+- `config/`: ligação PDO e funções comuns.
+- `database/imetro_admissions.sql`: criação das tabelas e dados demonstrativos.
+- `assets/css/`: folha de estilos responsiva.
+- `assets/js/`: interações públicas e administrativas.
+- `RELATORIO-VALIDACAO-FASE2.md` e `RELATORIO_TECNICO_IMETRO.pdf`: resultados da auditoria e validação.
+- `SITEMAP.svg`: mapa visual da navegação pública e administrativa.
+
+## Instalação local
+
+### Opção recomendada: Docker
+
+Requisitos: Docker Engine/Desktop com Docker Compose v2 e acesso à Internet na primeira execução (para descarregar as imagens base).
+
+1. Na raiz do projecto, copie o exemplo:
+
+   ```sh
+   cp .env.example .env
+   ```
+
+2. Edite `.env` e defina palavras-passe próprias. `DB_PASSWORD` e `MARIADB_PASSWORD` têm de ser iguais; use também valores próprios em `MARIADB_ROOT_PASSWORD` e `ADMIN_PASSWORD`.
+3. Inicie o Docker Engine e execute:
+
+   ```sh
+   ./start.sh
+   ```
+
+   O script constrói o PHP 8.3/Apache com PDO MySQL, inicia MariaDB, importa o SQL na primeira inicialização e cria/actualiza o administrador usando as variáveis `ADMIN_*`.
+
+4. Abra `http://localhost:8000/public/index.php`. A administração fica em `http://localhost:8000/admin/login.php`, usando `ADMIN_EMAIL` e `ADMIN_PASSWORD` configurados no `.env`.
+
+Para parar os serviços:
+
+```sh
+docker compose down
+```
+
+Para apagar também os dados locais da base:
+
+```sh
+docker compose down -v
+```
+
+> `docker compose down -v` elimina permanentemente os dados do volume local MariaDB. Não execute se precisar conservar as pré-candidaturas.
+
+### Execução sem Docker
+
+Instale PHP 8.3 com `pdo_mysql` e `mbstring`, e MySQL/MariaDB. Configure no ambiente do PHP `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`. O utilizador SQL precisa de poder criar a base `imetro_admissions` definida no ficheiro. Importe `database/imetro_admissions.sql`, crie a conta com `php database/create-admin.php` e sirva a raiz do projecto com `php -S localhost:8000`.
+
+## Backoffice
+
+- `admin/login.php`: autenticação de administradores.
+- `admin/index.php`: indicadores e últimas pré-candidaturas.
+- `admin/cursos.php`: criar, editar, remover e publicar/despublicar cursos.
+- `admin/noticias.php`: criar, editar, remover e publicar/despublicar notícias.
+- `admin/eventos.php`: criar, editar, remover e publicar/despublicar eventos.
+- `admin/candidaturas.php`: pesquisar, filtrar por curso e alterar o estado administrativo.
+
+As operações administrativas requerem sessão autenticada e token CSRF. As submissões e conteúdos deste protótipo são demonstrativos.
+
+## Conta administrativa demonstrativa
+
+- URL: `http://localhost:8000/admin/login.php`
+- Configure `ADMIN_EMAIL` e `ADMIN_PASSWORD` no ficheiro `.env`.
+- Execute `./start.sh` para criar ou actualizar a conta local.
+
+Altere todas as palavras-passe antes de publicar o protótipo num ambiente partilhado.

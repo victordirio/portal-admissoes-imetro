@@ -1,0 +1,42 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:80"
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DB_HOST: ${DB_HOST:-database}
+      DB_NAME: ${DB_NAME:-imetro_admissions}
+      DB_USER: ${DB_USER:-imetro}
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no ficheiro .env}
+      ADMIN_NAME: ${ADMIN_NAME:-Administrador Local}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@imetro.demo}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Defina ADMIN_PASSWORD no ficheiro .env}
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - .:/var/www/html
+    restart: unless-stopped
+
+  database:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: ${MARIADB_DATABASE:-imetro_admissions}
+      MARIADB_USER: ${MARIADB_USER:-imetro}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?Defina MARIADB_PASSWORD no ficheiro .env}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Defina MARIADB_ROOT_PASSWORD no ficheiro .env}
+    volumes:
+      - database_data:/var/lib/mysql
+      - ./database/imetro_admissions.sql:/docker-entrypoint-initdb.d/imetro_admissions.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  database_data:
