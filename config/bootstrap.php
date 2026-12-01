@@ -16,6 +16,21 @@ session_set_cookie_params([
 session_start();
 require_once __DIR__ . '/database.php';
 
+function portal_url(string $name): string
+{
+    $urls = [
+        'institutional' => rtrim((string) (getenv('IMETRO_INSTITUTIONAL_URL') ?: 'http://www.imetroangola.com'), '/') . '/',
+        'admissions' => trim((string) (getenv('ADMISSIONS_PORTAL_URL') ?: '')),
+        'sisa' => (string) (getenv('SISA_URL') ?: 'https://sisa.unimetro.org/viewCandidaturaOnlineAviso'),
+    ];
+
+    if (!array_key_exists($name, $urls)) {
+        throw new InvalidArgumentException('URL do portal desconhecido.');
+    }
+
+    return $urls[$name];
+}
+
 function e(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');

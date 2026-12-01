@@ -10,6 +10,9 @@ Protótipo académico PHP/MySQL implementado segundo a especificação fornecida
 - `database/imetro_admissions.sql`: criação das tabelas e dados demonstrativos.
 - `assets/css/`: folha de estilos responsiva.
 - `assets/js/`: interações públicas e administrativas.
+- `assets/images/`: logótipo institucional original e pastas reservadas a imagens oficiais.
+- `docs/IDENTIDADE_VISUAL_IMETRO.md`: valores observados no site institucional e fontes consultadas.
+- `docs/ASSET-MANIFEST.md`: inventário de imagens existentes e por fornecer.
 - `RELATORIO-VALIDACAO-FASE2.md`: registo de correcções e resultados de testes.
 - `RELATORIO_TECNICO_IMETRO.pdf`: relatório académico com arquitectura, funcionalidades, sitemap, testes, validação W3C e limitações.
 - `SITEMAP.svg`: mapa visual da navegação pública e administrativa.
@@ -53,6 +56,10 @@ docker compose down -v
 ```
 
 > `docker compose down -v` elimina permanentemente os dados do volume local MariaDB. Não execute se precisar conservar as pré-candidaturas.
+
+### Base de dados já existente
+
+O ficheiro `database/imetro_admissions.sql` só é importado automaticamente quando o volume MariaDB é criado pela primeira vez. Para instalações existentes, faça primeiro uma cópia de segurança e reveja `database/migrations/2026-12-01-align-institutional-content.sql`. A migração não elimina cursos nem pré-candidaturas: desactiva apenas os registos demonstrativos identificados e acrescenta os cursos institucionais em falta.
 
 ### Execução sem Docker
 

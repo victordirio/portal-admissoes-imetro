@@ -62,20 +62,29 @@ CREATE TABLE applications (
 ) ENGINE=InnoDB;
 
 INSERT INTO departments (name, description) VALUES
-('Engenharias', 'Formação aplicada às áreas técnicas e industriais.'),
-('Gestão e Economia', 'Cursos ligados à gestão, finanças e empreendedorismo.'),
-('Tecnologias', 'Tecnologias digitais, informática e sistemas.');
+('Ciências Tecnológicas e Engenharia', 'Designação apresentada no catálogo institucional de licenciaturas.'),
+('Ciências Económicas e Gestão', 'Designação apresentada no catálogo institucional de licenciaturas.'),
+('Área de Ciências Sociais', 'Designação apresentada no catálogo institucional de licenciaturas.');
 
 INSERT INTO courses (department_id, name, description, duration, schedule, admission_requirements) VALUES
-(1, 'Engenharia Informática', 'Formação em desenvolvimento de software, sistemas e redes.', '5 anos', 'Pós-laboral', 'Ensino médio concluído e prova de acesso demonstrativa.'),
-(1, 'Engenharia Civil', 'Projecto, construção e gestão de infra-estruturas.', '5 anos', 'Laboral', 'Ensino médio concluído e prova de acesso demonstrativa.'),
-(2, 'Gestão de Empresas', 'Competências em gestão, finanças e liderança organizacional.', '4 anos', 'Pós-laboral', 'Ensino médio concluído.'),
-(3, 'Redes e Sistemas Informáticos', 'Infra-estruturas digitais, segurança e administração de sistemas.', '4 anos', 'Laboral', 'Ensino médio concluído e conhecimentos básicos de informática.');
+(1, 'Engenharia Civil', 'Descrição oficial da licenciatura por confirmar.', 'Pendente de confirmação oficial', 'Pendente de confirmação oficial', 'Consulte os requisitos e o edital no SISA.'),
+(1, 'Geologia e Minas', 'Descrição oficial da licenciatura por confirmar.', 'Pendente de confirmação oficial', 'Pendente de confirmação oficial', 'Consulte os requisitos e o edital no SISA.'),
+(1, 'Engenharia Electrónica e Telecomunicações', 'Descrição oficial da licenciatura por confirmar.', 'Pendente de confirmação oficial', 'Pendente de confirmação oficial', 'Consulte os requisitos e o edital no SISA.'),
+(1, 'Arquitectura', 'Descrição oficial da licenciatura por confirmar.', 'Pendente de confirmação oficial', 'Pendente de confirmação oficial', 'Consulte os requisitos e o edital no SISA.'),
+(1, 'Ciências da Computação', 'Descrição oficial da licenciatura por confirmar.', 'Pendente de confirmação oficial', 'Pendente de confirmação oficial', 'Consulte os requisitos e o edital no SISA.'),
+(1, 'Planeamento Regional e Urbano', 'Descrição oficial da licenciatura por confirmar.', 'Pendente de confirmação oficial', 'Pendente de confirmação oficial', 'Consulte os requisitos e o edital no SISA.'),
+(2, 'Gestão de Recursos Humanos', 'Descrição oficial da licenciatura por confirmar.', 'Pendente de confirmação oficial', 'Pendente de confirmação oficial', 'Consulte os requisitos e o edital no SISA.'),
+(2, 'Administração de Empresas', 'Descrição oficial da licenciatura por confirmar.', 'Pendente de confirmação oficial', 'Pendente de confirmação oficial', 'Consulte os requisitos e o edital no SISA.'),
+(2, 'Economia', 'Descrição oficial da licenciatura por confirmar.', 'Pendente de confirmação oficial', 'Pendente de confirmação oficial', 'Consulte os requisitos e o edital no SISA.'),
+(2, 'Gestão Pública', 'Descrição oficial da licenciatura por confirmar.', 'Pendente de confirmação oficial', 'Pendente de confirmação oficial', 'Consulte os requisitos e o edital no SISA.'),
+(3, 'Direito', 'Descrição oficial da licenciatura por confirmar.', 'Pendente de confirmação oficial', 'Pendente de confirmação oficial', 'Consulte os requisitos e o edital no SISA.'),
+(3, 'Jornalismo', 'Descrição oficial da licenciatura por confirmar.', 'Pendente de confirmação oficial', 'Pendente de confirmação oficial', 'Consulte os requisitos e o edital no SISA.'),
+(3, 'Cinema e Televisão', 'Descrição oficial da licenciatura por confirmar.', 'Pendente de confirmação oficial', 'Pendente de confirmação oficial', 'Consulte os requisitos e o edital no SISA.');
 
-INSERT INTO news (title, summary, content, publication_date) VALUES
-('Inscrições para o ano lectivo 2026/2027', 'Consulte as informações gerais sobre o período demonstrativo de admissão.', 'Este comunicado apresenta um calendário académico fictício para demonstração do portal.', '2026-12-01'),
-('Novo catálogo de cursos', 'Conheça a oferta formativa disponível no portal.', 'A equipa académica disponibilizou uma visão geral dos cursos demonstrativos.', '2026-11-25');
+INSERT INTO news (title, summary, content, publication_date, status) VALUES
+('Inscrições para o ano lectivo 2026/2027', 'Registo demonstrativo antigo; não é uma informação institucional confirmada.', 'Conteúdo de demonstração preservado para referência administrativa. Consulte os canais oficiais para informação actual.', '2026-12-01', 'inactive'),
+('Novo catálogo de cursos', 'Registo demonstrativo antigo; não é uma informação institucional confirmada.', 'Conteúdo de demonstração preservado para referência administrativa. Consulte o catálogo institucional actual.', '2026-11-25', 'inactive');
 
-INSERT INTO events (title, description, event_date, location) VALUES
-('Sessão de informações', 'Apresentação geral do processo demonstrativo de admissão.', '2027-02-12', 'Auditório principal'),
-('Prazo para pré-candidatura', 'Encerramento da pré-candidatura académica demonstrativa.', '2027-03-20', 'Portal online');
+INSERT INTO events (title, description, event_date, location, status) VALUES
+('Sessão de informações', 'Evento demonstrativo antigo; não é uma data institucional confirmada.', '2027-02-12', 'Pendente de confirmação', 'inactive'),
+('Prazo para pré-candidatura', 'Evento demonstrativo antigo; não é uma data institucional confirmada.', '2027-03-20', 'Pendente de confirmação', 'inactive');

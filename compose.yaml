@@ -11,6 +11,9 @@ services:
       DB_NAME: ${DB_NAME:-imetro_admissions}
       DB_USER: ${DB_USER:-imetro}
       DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no ficheiro .env}
+      IMETRO_INSTITUTIONAL_URL: ${IMETRO_INSTITUTIONAL_URL:-http://www.imetroangola.com/}
+      ADMISSIONS_PORTAL_URL: ${ADMISSIONS_PORTAL_URL:-}
+      SISA_URL: ${SISA_URL:-https://sisa.unimetro.org/viewCandidaturaOnlineAviso}
       ADMIN_NAME: ${ADMIN_NAME:-Administrador Local}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@imetro.demo}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Defina ADMIN_PASSWORD no ficheiro .env}

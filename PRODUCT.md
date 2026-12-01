@@ -35,18 +35,20 @@ The public portal is used on desktop, tablet and mobile devices. The backoffice 
 - Five-step demonstrative pre-application and reference code.
 - Protected PHP backoffice with PDO/MySQL, CSRF protection and prepared statements.
 - No official IMETRO integration, document upload, payment or candidate accounts.
-- Institutional names, dates and academic requirements must be fictional unless officially confirmed.
+- Institutional branding, contacts, and course names may be shown only when confirmed from official sources; unverified dates and academic requirements must not be presented as current facts.
 
 ## Brand Commitments
 
 - Institutional and academic presentation.
-- Blue, gold and white visual palette subject to official confirmation.
+- Official deep-blue, gold and white palette, based on the observed institutional website.
 - No claim that a pre-application is valid or accepted by IMETRO.
 
 ## Evidence on Hand
 
 - Project specification supplied by the user.
-- No official logo, verified institutional copy or approved brand manual was provided.
+- Live official website inspected at `http://www.imetroangola.com/` and `http://imetroangola.com/` on 2026-12-01.
+- Institutional logo, current homepage contacts, SISA link, and course names verified against the live pages.
+- No institution-issued brand manual or confirmed 2026/2027 admission calendar was found.
 
 ## Product Principles
 

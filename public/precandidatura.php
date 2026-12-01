@@ -4,8 +4,13 @@ $pageTitle='Pré-candidatura';
 $errors=[];$reference='';
 $data=['full_name'=>'','email'=>'','phone'=>'','academic_qualification'=>'','course_id'=>''];
 
+$catalog=require __DIR__.'/../config/catalog.php';
+$catalogNames=array_column($catalog,'name');
 try {
-  $courses=db()->query("SELECT id,name FROM courses WHERE status='active' ORDER BY name")->fetchAll();
+  $placeholders=implode(',',array_fill(0,count($catalogNames),'?'));
+  $statement=db()->prepare("SELECT id,name FROM courses WHERE status='active' AND name IN ($placeholders) ORDER BY name");
+  $statement->execute($catalogNames);
+  $courses=$statement->fetchAll();
 } catch(PDOException $exception) {
   $courses=[];$dbError='Configure a base de dados antes de enviar uma pré-candidatura.';
 }
@@ -41,6 +46,7 @@ require_once __DIR__.'/includes/header.php';
 <main id="conteudo">
   <header class="page-hero"><div class="container"><h1>Pré-candidatura demonstrativa</h1></div></header>
   <section class="section"><div class="container">
+    <div class="notice"><p>Este formulário não é oficial e não envia dados ao IMETRO nem ao SISA. Para se inscrever, utilize o <a href="<?=e(portal_url('sisa'))?>" target="_blank" rel="noopener noreferrer">SISA</a>.</p></div>
     <?php if(!empty($dbError)): ?><div class="alert alert-error"><?=e($dbError)?></div><?php endif; ?>
     <?php if($reference): ?>
       <div class="form-panel">
@@ -58,7 +64,7 @@ require_once __DIR__.'/includes/header.php';
         <fieldset data-step="1" style="border:0;padding:0"><legend><h2>Dados pessoais</h2></legend><div class="form-grid"><div class="full"><label for="full_name">Nome completo</label><input id="full_name" name="full_name" required value="<?=e($data['full_name'])?>"></div></div></fieldset>
         <fieldset data-step="2" style="border:0;padding:0" hidden><legend><h2>Contactos</h2></legend><div class="form-grid"><div><label for="email">Email</label><input id="email" name="email" type="email" required value="<?=e($data['email'])?>"></div><div><label for="phone">Telefone</label><input id="phone" name="phone" required value="<?=e($data['phone'])?>"></div></div></fieldset>
         <fieldset data-step="3" style="border:0;padding:0" hidden><legend><h2>Formação académica</h2></legend><label for="academic_qualification">Qualificação obtida</label><input id="academic_qualification" name="academic_qualification" required value="<?=e($data['academic_qualification'])?>"></fieldset>
-        <fieldset data-step="4" style="border:0;padding:0" hidden><legend><h2>Curso pretendido</h2></legend><label for="course_id">Curso</label><select id="course_id" name="course_id" required><option value="">Selecione um curso</option><?php foreach($courses as $course):?><option value="<?=(int)$course['id']?>" <?=$data['course_id']===(int)$course['id']?'selected':''?>><?=e($course['name'])?></option><?php endforeach;?></select></fieldset>
+        <fieldset data-step="4" style="border:0;padding:0" hidden><legend><h2>Curso pretendido</h2></legend><label for="course_id">Curso</label><select id="course_id" name="course_id" required><option value="">Selecione um curso</option><?php foreach($courses as $course):?><option value="<?=(int)$course['id']?>" <?=$data['course_id']===(int)$course['id']?'selected':''?>><?=e($course['name'])?></option><?php endforeach;?></select><?php if(!$courses):?><p>Não há licenciaturas disponíveis no formulário demonstrativo desta instalação. Consulte o SISA para a inscrição oficial.</p><?php endif;?></fieldset>
         <fieldset data-step="5" style="border:0;padding:0" hidden><legend><h2>Revisão e confirmação</h2></legend><p>Confirme que os dados estão correctos antes de enviar.</p><div id="review"></div><label><input type="checkbox" id="confirm-demo" required style="width:auto;min-height:auto"> Confirmo que esta pré-candidatura é académica e demonstrativa.</label></fieldset>
         <div style="display:flex;justify-content:space-between;margin-top:1.5rem"><button class="button button-secondary" type="button" id="prev-step" hidden>Anterior</button><button class="button button-primary" type="button" id="next-step">Seguinte</button><button class="button button-primary" type="submit" id="submit-form" hidden>Enviar pré-candidatura</button></div>
       </form>
