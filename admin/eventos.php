@@ -15,7 +15,7 @@ try{
     'description'=>trim((string)($_POST['description']??'')),
     'date'=>trim((string)($_POST['event_date']??'')),
     'location'=>trim((string)($_POST['location']??'')),
-    'status'=>(($_POST['status']??'active')==='inactive'?'inactive':'active')
+    'status'=>$_POST['status']??''
    ];
    if(!valid_text($payload['title'],3,180)){$errors[]='O título deve ter entre 3 e 180 caracteres.';}
    if(!valid_text($payload['description'],10,5000)){$errors[]='A descrição deve ter entre 10 e 5000 caracteres.';}

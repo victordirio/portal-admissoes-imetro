@@ -12,6 +12,9 @@ Protótipo académico PHP/MySQL implementado segundo a especificação fornecida
 - `assets/js/`: interações públicas e administrativas.
 - `RELATORIO-VALIDACAO-FASE2.md` e `RELATORIO_TECNICO_IMETRO.pdf`: resultados da auditoria e validação.
 - `SITEMAP.svg`: mapa visual da navegação pública e administrativa.
+- `apache/portal-security.conf`: bloqueia o acesso HTTP a configurações, dados, ficheiros ocultos e documentação.
+
+O Apache do container aplica estas regras através do Dockerfile, mesmo quando o projecto é montado em `/var/www/html`. A configuração também impede a listagem de directórios e devolve HTTP 404 para `database/create-admin.php`.
 
 ## Instalação local
 
@@ -52,7 +55,7 @@ docker compose down -v
 
 ### Execução sem Docker
 
-Instale PHP 8.3 com `pdo_mysql` e `mbstring`, e MySQL/MariaDB. Configure no ambiente do PHP `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`. O utilizador SQL precisa de poder criar a base `imetro_admissions` definida no ficheiro. Importe `database/imetro_admissions.sql`, crie a conta com `php database/create-admin.php` e sirva a raiz do projecto com `php -S localhost:8000`.
+Instale PHP 8.3 com `pdo_mysql` e `mbstring`, e MySQL/MariaDB. Configure no ambiente do PHP `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`. O utilizador SQL precisa de poder criar a base `imetro_admissions` definida no ficheiro. Importe `database/imetro_admissions.sql`, crie a conta através da CLI com `php database/create-admin.php` e sirva a raiz do projecto com `php -S localhost:8000`. No Docker Compose, a criação é executada por `./start.sh` ou manualmente com `docker compose exec -T web php database/create-admin.php`. O script de criação administrativa recusa pedidos HTTP.
 
 ## Backoffice
 
