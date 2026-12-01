@@ -1,0 +1,10 @@
+.env
+.git
+.impeccable
+__pycache__
+*.py[cod]
+*.log
+*.tmp
+*.bak
+*.swp
+PORTAL_ADMISSOES_IMETRO_ENTREGA_2026.zip

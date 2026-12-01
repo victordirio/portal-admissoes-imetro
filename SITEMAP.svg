@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" role="img" aria-labelledby="title description">
+  <title id="title">Sitemap do Portal de Admissões IMETRO</title>
+  <desc id="description">Mapa da navegação pública, do fluxo de pré-candidatura, do backoffice restrito e da base de dados.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9AA9BC"/>
+    </marker>
+    <marker id="arrow-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 z" fill="#D8A829"/>
+    </marker>
+    <style>
+      .title{font:700 34px Georgia,serif;fill:#10284F}
+      .sub{font:16px Arial,sans-serif;fill:#5D6472}
+      .section{font:700 19px Arial,sans-serif;fill:#fff}
+      .label{font:700 17px Arial,sans-serif;fill:#10284F}
+      .small{font:14px Arial,sans-serif;fill:#5D6472}
+      .tiny{font:13px Arial,sans-serif;fill:#5D6472}
+      .node{fill:#fff;stroke:#D9D5C8;stroke-width:2}
+      .public{fill:#F7F3E8;stroke:#D8A829;stroke-width:2}
+      .admin{fill:#fff;stroke:#315F9F;stroke-width:2}
+      .flow{fill:#FFF8E3;stroke:#D8A829;stroke-width:2}
+      .connector{fill:none;stroke:#9AA9BC;stroke-width:2.5;marker-end:url(#arrow)}
+      .connector-gold{fill:none;stroke:#D8A829;stroke-width:2.5;marker-end:url(#arrow-gold)}
+    </style>
+  </defs>
+  <rect width="1440" height="1000" fill="#F7F3E8"/>
+  <rect x="0" y="0" width="1440" height="14" fill="#D8A829"/>
+  <text x="72" y="82" class="title">Sitemap · Portal de Admissões</text>
+  <text x="72" y="112" class="sub">IMETRO · estrutura pública, pré-candidatura demonstrativa e área administrativa</text>
+  <g transform="translate(1110 54)">
+    <rect width="258" height="66" rx="8" fill="#10284F"/>
+    <text x="20" y="28" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#D8A829">PROJECTO ACADÉMICO</text>
+    <text x="20" y="49" font-family="Arial,sans-serif" font-size="13" fill="#fff">Conteúdo e dados demonstrativos</text>
+  </g>
+
+  <rect x="55" y="145" width="1330" height="438" rx="14" fill="#fff" stroke="#D9D5C8" stroke-width="2"/>
+  <path d="M69 145 H1371 Q1385 145 1385 159 V198 H55 V159 Q55 145 69 145" fill="#163A78"/>
+  <text x="82" y="180" class="section">01 · PORTAL PÚBLICO</text>
+  <text x="1350" y="180" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#F4E8BD">Acesso livre</text>
+
+  <path class="connector" d="M240 281 H310"/>
+  <path class="connector" d="M470 281 H535"/>
+  <path class="connector-gold" d="M705 281 H765"/>
+  <path class="connector-gold" d="M950 281 H1014"/>
+  <path class="connector" d="M180 323 V390 H160"/>
+  <path class="connector" d="M385 323 V390"/>
+  <path class="connector" d="M590 323 V390"/>
+  <path class="connector" d="M795 323 V390"/>
+  <path class="connector" d="M1000 323 V390"/>
+
+  <g>
+    <rect x="80" y="235" width="160" height="88" rx="10" class="public"/>
+    <text x="160" y="272" text-anchor="middle" class="label">Início</text>
+    <text x="160" y="298" text-anchor="middle" class="small">Destaques · FAQ</text>
+  </g>
+  <g>
+    <rect x="310" y="235" width="160" height="88" rx="10" class="node"/>
+    <text x="390" y="272" text-anchor="middle" class="label">Cursos</text>
+    <text x="390" y="298" text-anchor="middle" class="small">Pesquisa · filtro</text>
+  </g>
+  <g>
+    <rect x="535" y="235" width="170" height="88" rx="10" class="node"/>
+    <text x="620" y="272" text-anchor="middle" class="label">Detalhe do curso</text>
+    <text x="620" y="298" text-anchor="middle" class="small">Requisitos · duração</text>
+  </g>
+  <g>
+    <rect x="765" y="225" width="185" height="98" rx="10" class="flow"/>
+    <text x="857" y="258" text-anchor="middle" class="label">Pré-candidatura</text>
+    <text x="857" y="284" text-anchor="middle" class="small">5 etapas · CSRF</text>
+    <text x="857" y="305" text-anchor="middle" class="tiny">Referência demonstrativa</text>
+  </g>
+  <g>
+    <rect x="1014" y="235" width="220" height="88" rx="10" fill="#163A78"/>
+    <text x="1124" y="272" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">Confirmação</text>
+    <text x="1124" y="298" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#F4E8BD">Aviso não oficial</text>
+  </g>
+
+  <g>
+    <rect x="80" y="390" width="160" height="94" rx="10" class="node"/>
+    <text x="160" y="427" text-anchor="middle" class="label">Admissão</text>
+    <text x="160" y="453" text-anchor="middle" class="small">Etapas · requisitos</text>
+  </g>
+  <g>
+    <rect x="310" y="390" width="160" height="94" rx="10" class="node"/>
+    <text x="390" y="427" text-anchor="middle" class="label">Calendário</text>
+    <text x="390" y="453" text-anchor="middle" class="small">Eventos publicados</text>
+  </g>
+  <g>
+    <rect x="515" y="390" width="160" height="94" rx="10" class="node"/>
+    <text x="595" y="427" text-anchor="middle" class="label">Notícias</text>
+    <text x="595" y="453" text-anchor="middle" class="small">Editais · avisos</text>
+  </g>
+  <g>
+    <rect x="720" y="390" width="160" height="94" rx="10" class="node"/>
+    <text x="800" y="427" text-anchor="middle" class="label">Contactos</text>
+    <text x="800" y="453" text-anchor="middle" class="small">Localização · dúvidas</text>
+  </g>
+  <g>
+    <rect x="925" y="390" width="215" height="94" rx="10" class="node"/>
+    <text x="1032" y="427" text-anchor="middle" class="label">Perguntas frequentes</text>
+    <text x="1032" y="453" text-anchor="middle" class="small">Início · contactos</text>
+  </g>
+  <text x="1180" y="414" class="tiny">Sem contas de candidatos</text>
+  <text x="1180" y="438" class="tiny">Sem pagamentos nem uploads</text>
+  <text x="1180" y="462" class="tiny">Sem integração oficial</text>
+  <text x="80" y="542" class="tiny">A navegação pública conduz ao catálogo, à informação de admissão e ao formulário demonstrativo.</text>
+
+  <rect x="55" y="610" width="1330" height="290" rx="14" fill="#fff" stroke="#D9D5C8" stroke-width="2"/>
+  <path d="M69 610 H1371 Q1385 610 1385 624 V663 H55 V624 Q55 610 69 610" fill="#10284F"/>
+  <text x="82" y="645" class="section">02 · BACKOFFICE ADMINISTRATIVO</text>
+  <text x="1350" y="645" text-anchor="end" font-family="Arial,sans-serif" font-size="13" fill="#F4E8BD">Sessão autenticada · CSRF</text>
+
+  <path class="connector" d="M235 751 H305"/>
+  <path class="connector" d="M465 751 H535"/>
+  <path class="connector" d="M710 751 H775"/>
+  <path class="connector" d="M950 751 H1015"/>
+  <path class="connector-gold" d="M1120 794 V835 H800"/>
+
+  <g>
+    <rect x="80" y="707" width="155" height="88" rx="10" class="admin"/>
+    <text x="157" y="744" text-anchor="middle" class="label">Login</text>
+    <text x="157" y="770" text-anchor="middle" class="small">password_verify</text>
+  </g>
+  <g>
+    <rect x="305" y="707" width="160" height="88" rx="10" class="admin"/>
+    <text x="385" y="744" text-anchor="middle" class="label">Dashboard</text>
+    <text x="385" y="770" text-anchor="middle" class="small">Submissões · estados</text>
+  </g>
+  <g>
+    <rect x="535" y="707" width="175" height="88" rx="10" class="admin"/>
+    <text x="622" y="744" text-anchor="middle" class="label">Gestão de conteúdo</text>
+    <text x="622" y="770" text-anchor="middle" class="small">Cursos · notícias · eventos</text>
+  </g>
+  <g>
+    <rect x="775" y="707" width="175" height="88" rx="10" class="admin"/>
+    <text x="862" y="744" text-anchor="middle" class="label">Candidaturas</text>
+    <text x="862" y="770" text-anchor="middle" class="small">Pesquisa · filtro · estado</text>
+  </g>
+  <g>
+    <rect x="1015" y="707" width="210" height="88" rx="10" fill="#F4E8BD" stroke="#D8A829" stroke-width="2"/>
+    <text x="1120" y="744" text-anchor="middle" class="label">Base MySQL</text>
+    <text x="1120" y="770" text-anchor="middle" class="small">PDO · consultas preparadas</text>
+  </g>
+  <text x="80" y="849" class="small">Estados demonstrativos: Recebida → Em análise → Aprovada / Rejeitada</text>
+  <text x="80" y="875" class="tiny">O backoffice não representa decisões oficiais de admissão.</text>
+
+  <line x1="55" y1="930" x2="1385" y2="930" stroke="#D9D5C8" stroke-width="2"/>
+  <text x="55" y="962" class="tiny">IMETRO · Projecto académico demonstrativo · 2026/2027</text>
+  <text x="1385" y="962" text-anchor="end" class="tiny">Sitemap final · versão de entrega</text>
+</svg>

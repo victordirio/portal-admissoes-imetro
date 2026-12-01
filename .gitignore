@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+database_data/
+.impeccable/
+*.log
+*.tmp
+*.bak
+*.swp
+*.sql.gz
+*.dump
+*.backup
+backups/
+uploads/
+public/uploads/
+PORTAL_ADMISSOES_IMETRO_ENTREGA_2026.zip
