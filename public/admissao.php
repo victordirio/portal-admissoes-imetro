@@ -11,6 +11,24 @@ require_once __DIR__ . '/includes/header.php';
       <strong>Datas e requisitos para 2026/2027 por confirmar</strong>
       <p>Não utilize taxas, datas ou requisitos de páginas antigas como informação válida para o ano lectivo actual. Confirme cada condição no edital e no SISA antes de iniciar a inscrição.</p>
     </div>
+    <h2>Informação para candidatos</h2>
+    <p class="section-intro">Consulte os canais oficiais para confirmar os passos e documentos necessários para a sua candidatura.</p>
+    <div class="photo-grid photo-grid-two admission-photos">
+      <figure class="photo-feature">
+        <picture>
+          <source srcset="/assets/images/fotografias/admissoes-atendimento-candidatos.webp" type="image/webp">
+          <img src="/imagens/admissoes/admissoes-atendimento-candidatos.jpg" alt="Atendimento a candidatos do IMETRO." width="1920" height="1080" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Atendimento a candidatos</figcaption>
+      </figure>
+      <figure class="photo-feature photo-feature-document">
+        <picture>
+          <source srcset="/assets/images/fotografias/admissoes-sessao-informativa.webp" type="image/webp">
+          <img src="/imagens/admissoes/admissoes-sessao-informativa.jpg" alt="Página de material informativo em formato textual." width="1474" height="2048" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Material informativo para consulta</figcaption>
+      </figure>
+    </div>
     <h2 id="documentos">Documentos e inscrição</h2>
     <div class="resource-list">
       <a class="resource-card" href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">
