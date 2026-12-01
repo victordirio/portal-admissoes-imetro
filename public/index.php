@@ -6,6 +6,10 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 <main id="conteudo">
   <section class="hero">
+    <picture class="hero-photo">
+      <source srcset="/assets/images/fotografias/campus-imetro-principal.webp" type="image/webp">
+      <img src="/imagens/campus/campus-imetro-principal.jpg" alt="Vista panorâmica do campus do IMETRO." width="1726" height="911" fetchpriority="high">
+    </picture>
     <div class="container hero-grid">
       <div class="hero-copy">
         <h1>Licenciaturas no IMETRO, em Luanda</h1>
@@ -17,9 +21,6 @@ require_once __DIR__ . '/includes/header.php';
         <p class="demo-note">O formulário deste portal é demonstrativo e não substitui uma inscrição oficial.</p>
         <a class="hero-demo-link" href="/public/precandidatura.php">Testar a pré-candidatura demonstrativa</a>
       </div>
-      <aside class="hero-reference" aria-label="Logótipo do IMETRO">
-        <img src="/assets/images/identidade/logo-imetro-original.png" alt="" width="283" height="235">
-      </aside>
     </div>
   </section>
 
@@ -45,6 +46,106 @@ require_once __DIR__ . '/includes/header.php';
           </article>
         <?php endforeach; ?>
       </div>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="campus" aria-labelledby="campus-title">
+    <div class="container feature-split">
+      <div class="feature-copy">
+        <h2 id="campus-title">Campus e instalações</h2>
+        <p class="section-intro">Conheça os espaços do IMETRO e os ambientes de aprendizagem apresentados nesta galeria institucional.</p>
+        <p>As fotografias mostram o pátio central, as instalações e os laboratórios utilizados em actividades académicas.</p>
+      </div>
+      <figure class="photo-feature photo-feature-wide">
+        <picture>
+          <source srcset="/assets/images/fotografias/campus-imetro-patio-central.webp" type="image/webp">
+          <img src="/imagens/campus/campus-imetro-patio-central.jpg" alt="Vista do pátio central do IMETRO." width="1365" height="768" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Pátio central do IMETRO</figcaption>
+      </figure>
+    </div>
+    <div class="container">
+      <h3 class="gallery-heading">Espaços de aprendizagem</h3>
+      <div class="photo-grid">
+        <figure class="photo-feature">
+          <picture>
+            <source srcset="/assets/images/fotografias/campus-imetro-instalacoes.webp" type="image/webp">
+            <img src="/imagens/campus/campus-imetro-instalacoes.jpg" alt="Instalações do campus do IMETRO." width="1376" height="768" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Instalações do campus</figcaption>
+        </figure>
+        <figure class="photo-feature">
+          <picture>
+            <source srcset="/assets/images/fotografias/laboratorio-informatica.webp" type="image/webp">
+            <img src="/imagens/laboratorios/laboratorio-informatica.jpg" alt="Laboratório de informática do IMETRO." width="1376" height="768" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Laboratório de informática</figcaption>
+        </figure>
+        <figure class="photo-feature">
+          <picture>
+            <source srcset="/assets/images/fotografias/laboratorio-aulas-praticas.webp" type="image/webp">
+            <img src="/imagens/laboratorios/laboratorio-aulas-praticas.jpg" alt="Actividade prática num laboratório do IMETRO." width="1376" height="768" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Aulas práticas</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vida-academica" aria-labelledby="life-title">
+    <div class="container feature-split feature-split-reverse">
+      <figure class="photo-feature photo-feature-wide">
+        <picture>
+          <source srcset="/assets/images/fotografias/estudantes-vida-academica.webp" type="image/webp">
+          <img src="/imagens/estudantes/estudantes-vida-academica.jpg" alt="Estudantes do IMETRO em actividade da vida académica." width="2048" height="1365" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Vida académica no IMETRO</figcaption>
+      </figure>
+      <div class="feature-copy">
+        <h2 id="life-title">Vida académica</h2>
+        <p class="section-intro">Momentos de aprendizagem, colaboração e celebração fazem parte do percurso dos estudantes.</p>
+        <a class="text-link" href="/public/noticias.php">Ver notícias e eventos</a>
+      </div>
+    </div>
+    <div class="container photo-grid">
+      <figure class="photo-feature">
+        <picture>
+          <source srcset="/assets/images/fotografias/estudantes-sala-aula.webp" type="image/webp">
+          <img src="/imagens/estudantes/estudantes-sala-aula.jpg" alt="Estudantes do IMETRO numa sala de aula." width="2048" height="1365" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Aprendizagem em sala de aula</figcaption>
+      </figure>
+      <figure class="photo-feature">
+        <picture>
+          <source srcset="/assets/images/fotografias/estudantes-estudo-grupo.webp" type="image/webp">
+          <img src="/imagens/estudantes/estudantes-estudo-grupo.jpg" alt="Estudantes do IMETRO a estudar em grupo." width="2048" height="1365" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Estudo em grupo</figcaption>
+      </figure>
+      <figure class="photo-feature">
+        <picture>
+          <source srcset="/assets/images/fotografias/evento-graduacao.webp" type="image/webp">
+          <img src="/imagens/eventos/evento-graduacao.jpg" alt="Cerimónia de graduação no IMETRO." width="1365" height="2048" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Cerimónia de graduação</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="destaques" aria-labelledby="highlights-title">
+    <div class="container feature-split">
+      <div class="feature-copy">
+        <h2 id="highlights-title">Destaques académicos</h2>
+        <p class="section-intro">Acompanhe actividades e iniciativas institucionais através das fotografias disponíveis.</p>
+        <a class="text-link" href="/public/noticias.php">Mais notícias e eventos</a>
+      </div>
+      <figure class="photo-feature photo-feature-portrait">
+        <picture>
+          <source srcset="/assets/images/fotografias/noticia-atividade-academica.webp" type="image/webp">
+          <img src="/imagens/noticias/noticia-atividade-academica.jpg" alt="Actividade académica realizada no IMETRO." width="968" height="1280" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Actividade académica</figcaption>
+      </figure>
     </div>
   </section>
 

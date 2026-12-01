@@ -20,7 +20,7 @@ if (!isset($pageTitle)) $pageTitle = 'Portal de Admissões';
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/public/index.php" aria-label="Portal de Admissões do Instituto Superior Politécnico Metropolitano de Angola">
-      <img class="brand-logo" src="/assets/images/identidade/logo-imetro-original.png" alt="">
+      <img class="brand-logo" src="/assets/images/identidade/logo-imetro-original.png" alt="" width="283" height="235">
       <span class="brand-copy">
         <span class="brand-name">Instituto Superior Politécnico</span>
         <span class="brand-sub">Metropolitano de Angola · Admissões</span>
