@@ -50,7 +50,7 @@ Valores declarados na folha de estilos institucional e conferidos com estilos co
 
 ## Logótipo e ícones
 
-- O logótipo público encontrado é [logo-imetro-original.png](../assets/images/identidade/logo-imetro-original.png), copiado sem edição de `http://www.imetroangola.com/fotos/logo.png`.
+- O logótipo público encontrado é [logo-imetro-original.png](../../assets/images/identidade/logo-imetro-original.png), copiado sem edição de `http://www.imetroangola.com/fotos/logo.png`.
 - Dimensão de origem: 283 × 235 px, PNG RGBA. Não foi encontrado SVG original público; o PNG foi preservado, sem redesenho ou conversão.
 - A homepage institucional usa ícones Font Awesome 6.4.0, incluindo ícones de cursos e contactos. Não foram localizados SVGs oficiais separados para cada curso; os ícones do catálogo no portal usam a mesma família carregada da CDN.
 
