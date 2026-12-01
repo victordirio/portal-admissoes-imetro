@@ -1,6 +1,22 @@
 # Portal de Admissões IMETRO
 
-Protótipo académico PHP/MySQL implementado segundo a especificação fornecida.
+Versão 1.0.0 — protótipo académico PHP/MySQL implementado para a disciplina de Programação Web I no IMETRO.
+
+## Apresentação
+
+- **Instituição:** Instituto Tecnológico do Imetro (IMETRO)
+- **Disciplina:** Programação Web I
+- **Objectivo:** permitir a consulta pública da oferta educativa e a submissão de pré-candidaturas, além de disponibilizar um backoffice para gerir cursos, notícias, eventos e candidaturas.
+- **Tecnologias:** HTML5, CSS3, JavaScript, PHP 8.3, MySQL/MariaDB, Apache, Docker e Docker Compose.
+
+## Funcionalidades
+
+- Página inicial, catálogo de cursos, detalhes de curso e contactos.
+- Processo de pré-candidatura em cinco etapas com validação, token CSRF e persistência em MariaDB.
+- Login administrativo protegido por sessão.
+- Dashboard e gestão de cursos, notícias, eventos e candidaturas.
+- Pesquisa e filtros de candidaturas e alteração do estado administrativo.
+- Design responsivo, JavaScript acessível e configuração Apache para bloquear ficheiros e directórios internos.
 
 ## Estrutura
 
@@ -24,26 +40,58 @@ O Apache do container aplica estas regras através do Dockerfile, mesmo quando o
 
 ### Opção recomendada: Docker
 
-Requisitos: Docker Engine/Desktop com Docker Compose v2 e acesso à Internet na primeira execução (para descarregar as imagens base).
+Requisitos:
 
-1. Na raiz do projecto, copie o exemplo:
+- Docker Engine ou Docker Desktop iniciado.
+- Docker Compose V2 (`docker compose`).
+- Git opcional.
+- Ligação à Internet na primeira execução para descarregar as imagens PHP/Apache e MariaDB.
+
+1. Descompacte o ZIP e abra um terminal na pasta principal `PORTAL_ADMISSOES_IMETRO_V1.0.0`.
+2. Na raiz do projecto, copie o exemplo:
 
    ```sh
    cp .env.example .env
    ```
 
-2. Edite `.env` e defina palavras-passe próprias. `DB_PASSWORD` e `MARIADB_PASSWORD` têm de ser iguais; use também valores próprios em `MARIADB_ROOT_PASSWORD` e `ADMIN_PASSWORD`.
-3. Inicie o Docker Engine e execute:
+3. Confirme as configurações demonstrativas em `.env`. `DB_PASSWORD` e `MARIADB_PASSWORD` têm de ser iguais. Use valores próprios em `MARIADB_ROOT_PASSWORD` e `ADMIN_PASSWORD`.
+4. Valide a configuração antes de iniciar:
 
    ```sh
+   docker compose config
+   ```
+
+5. Construa e inicie os serviços:
+
+   ```sh
+   docker compose up -d --build
    ./start.sh
    ```
 
-   O script constrói o PHP 8.3/Apache com PDO MySQL, inicia MariaDB, importa o SQL na primeira inicialização e cria/actualiza o administrador usando as variáveis `ADMIN_*`.
+   `./start.sh` cria ou actualiza o administrador usando `ADMIN_*` e pode ser executado após os containers terem arrancado.
+6. Aguarde a saúde da base e confirme o estado:
 
-4. Abra `http://localhost:8000/public/index.php`. A administração fica em `http://localhost:8000/admin/login.php`, usando `ADMIN_EMAIL` e `ADMIN_PASSWORD` configurados no `.env`.
+   ```sh
+   docker compose ps
+   docker compose logs --tail=100 database
+   docker compose logs --tail=100 web
+   ```
 
-   No exemplo, o acesso demonstrativo (`DEMO_ADMIN_EMAIL` e `DEMO_ADMIN_PASSWORD`) é público e criado separadamente. `SHOW_DEMO_CREDENTIALS=true` apresenta-o apenas fora de produção; defina-o como `false` e `APP_ENV=production` em ambientes institucionais. Nunca reutilize as credenciais de demonstração em produção.
+   Os serviços podem demorar alguns segundos após `docker compose up`. Não continue até que o container `database` esteja `healthy`.
+
+### Endereços e acesso
+
+- Portal público: `http://127.0.0.1:8000/public/index.php`
+- Catálogo de cursos: `http://127.0.0.1:8000/public/cursos.php`
+- Pré-candidatura: `http://127.0.0.1:8000/public/precandidatura.php`
+- Backoffice/login: `http://127.0.0.1:8000/admin/login.php`
+
+No exemplo, as credenciais locais são exclusivamente demonstrativas:
+
+- **Administrador:** `admin@imetro.demo` / `change-this-admin-password`
+- **Administrador de demonstração:** `demo@imetro.demo` / `IMETRO-Demo-Only-2026`
+
+Altere todas as palavras-passe antes de publicar o protótipo num ambiente partilhado. Nunca reutilize estas credenciais em produção.
 
 Para parar os serviços:
 
@@ -58,6 +106,23 @@ docker compose down -v
 ```
 
 > `docker compose down -v` elimina permanentemente os dados do volume local MariaDB. Não execute se precisar conservar as pré-candidaturas.
+
+Para reiniciar e consultar os logs:
+
+```sh
+docker compose up -d
+docker compose logs -f
+```
+
+### Solução de problemas
+
+- **Porta 8000 ocupada:** interrompa o processo que usa a porta ou altere `127.0.0.1:8000:80` no `compose.yaml` para outra porta local, por exemplo `127.0.0.1:8080:80`.
+- **Docker não iniciado:** inicie Docker Engine/Docker Desktop e repita `docker compose ps`.
+- **MariaDB ainda indisponível:** aguarde o estado `healthy`, depois execute `docker compose logs database`.
+- **Erro de ligação MySQL:** confirme que `DB_PASSWORD` e `MARIADB_PASSWORD` são iguais e recrie os containers após corrigir `.env`.
+- **Credenciais administrativas inválidas:** confirme `ADMIN_EMAIL` e `ADMIN_PASSWORD` em `.env`, recrie o administrador com `docker compose exec -T web php database/create-admin.php` e faça logout/login novamente.
+- **Falha na inicialização:** execute `docker compose down`, `docker compose up -d --build` e consulte `docker compose logs`.
+- **Ambiente demonstrativo novo:** execute `docker compose down -v` apenas após confirmar que não deseja conservar os dados locais e depois repita `docker compose up -d --build`.
 
 ### Base de dados já existente
 
@@ -85,3 +150,12 @@ As operações administrativas requerem sessão autenticada e token CSRF. As sub
 - Execute `./start.sh` para criar ou actualizar a conta local.
 
 Altere todas as palavras-passe antes de publicar o protótipo num ambiente partilhado.
+
+## Identificação académica pendente
+
+Os dados seguintes ainda não constam da documentação e devem ser confirmados pelo grupo antes da submissão ao professor:
+
+- Nome completo dos estudantes: `Por confirmar`
+- Grupo: `Por confirmar`
+- Turma: `Por confirmar`
+- Período lectivo: `Por confirmar`
