@@ -30,9 +30,9 @@ if (
 }
 
 $statement = db()->prepare(
-    "INSERT INTO administrators (name, email, password)
-     VALUES (:name, :email, :password)
-     ON DUPLICATE KEY UPDATE name=:name_update, password=:password_update"
+    "INSERT INTO administrators (name, email, password, role, active)
+     VALUES (:name, :email, :password, 'owner', 1)
+     ON DUPLICATE KEY UPDATE name=:name_update, password=:password_update, role='owner', active=1"
 );
 $statement->execute([
     'name' => $name,

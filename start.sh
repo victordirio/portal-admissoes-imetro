@@ -20,6 +20,8 @@ fi
 
 docker compose up -d --build
 
+docker compose exec -T database sh -c 'mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" "$MARIADB_DATABASE"' < database/migrations/2026-12-08-operational-hardening.sql
+
 docker compose exec -T web php database/create-admin.php
 
 echo "Portal: http://localhost:8000/public/index.php"

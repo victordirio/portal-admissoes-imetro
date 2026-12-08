@@ -31,7 +31,10 @@ require_once __DIR__ . '/includes/header.php';
     <h2>Publicações do portal</h2>
     <div class="news-grid">
       <?php foreach($news as $item): ?>
-        <article class="news-card"><time datetime="<?=e($item['publication_date'])?>"><?=e(date('d/m/Y',strtotime($item['publication_date'])) )?></time><h2><?=e($item['title'])?></h2><p><?=e($item['summary'])?></p></article>
+        <article class="news-card">
+          <?php if(!empty($item['image'])): ?><img src="<?=e($item['image'])?>" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover"><?php endif; ?>
+          <time datetime="<?=e($item['publication_date'])?>"><?=e(date('d/m/Y',strtotime($item['publication_date'])) )?></time><h2><?=e($item['title'])?></h2><p><?=e($item['summary'])?></p>
+        </article>
       <?php endforeach; ?>
       <?php if(!$news): ?><p>Não existem publicações activas no portal neste momento. Consulte as ligações institucionais acima para informações oficiais.</p><?php endif; ?>
     </div>

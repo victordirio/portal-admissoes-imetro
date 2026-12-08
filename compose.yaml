@@ -20,6 +20,8 @@ services:
       SHOW_DEMO_CREDENTIALS: ${SHOW_DEMO_CREDENTIALS:-false}
       DEMO_ADMIN_EMAIL: ${DEMO_ADMIN_EMAIL:-}
       DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-}
+      NOTIFICATION_ENABLED: ${NOTIFICATION_ENABLED:-false}
+      DATA_RETENTION_DAYS: ${DATA_RETENTION_DAYS:-365}
     depends_on:
       database:
         condition: service_healthy

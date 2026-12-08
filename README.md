@@ -170,6 +170,15 @@ docker compose ps
 - [Relatório de validação da Fase 2](docs/auditorias/RELATORIO-VALIDACAO-FASE2.md)
 - [Instruções de migração da base de dados](database/migrations/README.md)
 
+## Novas operações
+
+- Execute `docker compose exec -T web php database/process-notifications.php` para processar a fila de notificações. Active `NOTIFICATION_ENABLED=true` no `.env`.
+- Em Windows PowerShell, execute `.\scripts\backup-database.ps1` para criar uma cópia da base de dados em `backups/`.
+- Para restaurar uma cópia: `.\scripts\restore-database.ps1 -BackupFile .\backups\imetro-AAAAMMdd-HHmmss.sql`.
+- Execute `docker compose exec -T web php database/purge-expired-data.php` para apagar pré-candidaturas após o período configurado em `DATA_RETENTION_DAYS`.
+- O administrador pode exportar pré-candidaturas em CSV e tratar pedidos de exportação ou eliminação em Privacidade.
+- O proprietário pode criar contas administrativas, desactivar contas e consultar a auditoria das ações críticas.
+
 ## Segurança e ficheiros locais
 
 O ficheiro `.env` contém configurações locais e está excluído do Git e do contexto Docker; não o partilhe nem o adicione ao repositório. O ficheiro versionado `.env.example` contém apenas valores demonstrativos. Antes de publicar o portal num servidor, configure credenciais próprias, desactive as credenciais de demonstração e reveja a configuração de produção.

@@ -13,6 +13,7 @@
         <p><a href="/public/cursos.php">Licenciaturas</a></p>
         <p><a href="/public/admissao.php">Processo de admissão</a></p>
         <p><a href="/public/noticias.php">Notícias</a></p>
+        <p><a href="/public/privacidade.php">Privacidade</a></p>
       </div>
       <div>
         <h3>Ligações institucionais</h3>

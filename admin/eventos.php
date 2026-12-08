@@ -7,7 +7,7 @@ try{
   if(isset($_POST['delete'])){
    $id=(int)$_POST['delete'];
    $exists=db()->prepare("SELECT id FROM events WHERE id=:id");$exists->execute(['id'=>$id]);
-   if($exists->fetch()){db()->prepare("DELETE FROM events WHERE id=:id")->execute(['id'=>$id]);$message='Evento removido.';}
+   if($exists->fetch()){db()->prepare("DELETE FROM events WHERE id=:id")->execute(['id'=>$id]);audit_log('delete','event',$id);$message='Evento removido.';}
    else{$errors[]='Evento não encontrado.';}
   }else{
    $payload=[
@@ -28,9 +28,10 @@ try{
      $payload['id']=(int)$_POST['id'];
      $exists=db()->prepare("SELECT id FROM events WHERE id=:id");$exists->execute(['id'=>$payload['id']]);
      if(!$exists->fetch()){$errors[]='Evento não encontrado.';}
-     else{db()->prepare("UPDATE events SET title=:title,description=:description,event_date=:date,location=:location,status=:status WHERE id=:id")->execute($payload);$message='Evento actualizado.';}
+     else{db()->prepare("UPDATE events SET title=:title,description=:description,event_date=:date,location=:location,status=:status WHERE id=:id")->execute($payload);audit_log('update','event',$payload['id']);$message='Evento actualizado.';}
     }else{
      db()->prepare("INSERT INTO events(title,description,event_date,location,status) VALUES(:title,:description,:date,:location,:status)")->execute($payload);
+     audit_log('create','event',(int)db()->lastInsertId());
      $message='Evento criado.';
     }
    }

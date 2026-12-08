@@ -25,6 +25,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   if(mb_strlen($data['phone'])<7) $errors[]='Informe um telefone válido.';
   if(mb_strlen($data['academic_qualification'])<3) $errors[]='Informe a formação académica.';
   if($data['course_id']<=0) $errors[]='Selecione um curso.';
+  if(!isset($_POST['confirm_demo'])) $errors[]='Confirme o carácter demonstrativo e autorize o tratamento local dos dados.';
   if(!$errors){
     try{
       $check=db()->prepare("SELECT id FROM courses WHERE id=:id AND status='active'");
@@ -35,8 +36,9 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   if(!$errors){
     $reference='IMETRO-' . date('Y') . '-' . strtoupper(bin2hex(random_bytes(4)));
     try{
-      $statement=db()->prepare("INSERT INTO applications(reference_code,full_name,email,phone,academic_qualification,course_id,status) VALUES(:reference,:full_name,:email,:phone,:qualification,:course,'Recebida')");
-      $statement->execute(['reference'=>$reference,'full_name'=>$data['full_name'],'email'=>$data['email'],'phone'=>$data['phone'],'qualification'=>$data['academic_qualification'],'course'=>$data['course_id']]);
+      $statement=db()->prepare("INSERT INTO applications(reference_code,full_name,email,phone,academic_qualification,course_id,status,privacy_consent_at,privacy_consent_ip) VALUES(:reference,:full_name,:email,:phone,:qualification,:course,'Recebida',NOW(),:ip)");
+      $statement->execute(['reference'=>$reference,'full_name'=>$data['full_name'],'email'=>$data['email'],'phone'=>$data['phone'],'qualification'=>$data['academic_qualification'],'course'=>$data['course_id'],'ip'=>client_ip()]);
+      queue_notification($data['email'],'Pré-candidatura demonstrativa '.$reference,'Recebemos a sua pré-candidatura demonstrativa. Referência: '.$reference.'. Esta mensagem não constitui uma candidatura oficial ao IMETRO.');
       $_SESSION['last_application']=$reference;
     }catch(PDOException $exception){ $errors[]='Não foi possível guardar a pré-candidatura. Verifique a base de dados.'; }
   }
@@ -65,7 +67,7 @@ require_once __DIR__.'/includes/header.php';
         <fieldset data-step="2" style="border:0;padding:0" hidden><legend><h2>Contactos</h2></legend><div class="form-grid"><div><label for="email">Email</label><input id="email" name="email" type="email" required value="<?=e($data['email'])?>"></div><div><label for="phone">Telefone</label><input id="phone" name="phone" required value="<?=e($data['phone'])?>"></div></div></fieldset>
         <fieldset data-step="3" style="border:0;padding:0" hidden><legend><h2>Formação académica</h2></legend><label for="academic_qualification">Qualificação obtida</label><input id="academic_qualification" name="academic_qualification" required value="<?=e($data['academic_qualification'])?>"></fieldset>
         <fieldset data-step="4" style="border:0;padding:0" hidden><legend><h2>Curso pretendido</h2></legend><label for="course_id">Curso</label><select id="course_id" name="course_id" required><option value="">Selecione um curso</option><?php foreach($courses as $course):?><option value="<?=(int)$course['id']?>" <?=$data['course_id']===(int)$course['id']?'selected':''?>><?=e($course['name'])?></option><?php endforeach;?></select><?php if(!$courses):?><p>Não há licenciaturas disponíveis no formulário demonstrativo desta instalação. Consulte o SISA para a inscrição oficial.</p><?php endif;?></fieldset>
-        <fieldset data-step="5" style="border:0;padding:0" hidden><legend><h2>Revisão e confirmação</h2></legend><p>Confirme que os dados estão correctos antes de enviar.</p><div id="review"></div><label><input type="checkbox" id="confirm-demo" required style="width:auto;min-height:auto"> Confirmo que esta pré-candidatura é académica e demonstrativa.</label></fieldset>
+        <fieldset data-step="5" style="border:0;padding:0" hidden><legend><h2>Revisão e confirmação</h2></legend><p>Confirme que os dados estão correctos antes de enviar.</p><div id="review"></div><label><input type="checkbox" id="confirm-demo" name="confirm_demo" required style="width:auto;min-height:auto"> Confirmo que esta pré-candidatura é académica e demonstrativa e autorizo o tratamento local dos dados.</label> <a href="/public/privacidade.php" target="_blank">Consultar a política de privacidade</a></fieldset>
         <div style="display:flex;justify-content:space-between;margin-top:1.5rem"><button class="button button-secondary" type="button" id="prev-step" hidden>Anterior</button><button class="button button-primary" type="button" id="next-step">Seguinte</button><button class="button button-primary" type="submit" id="submit-form" hidden>Enviar pré-candidatura</button></div>
       </form>
     <?php endif;?>

@@ -9,6 +9,9 @@
     <a href="/admin/noticias.php">Notícias e eventos</a>
     <a href="/admin/eventos.php">Eventos</a>
     <a href="/admin/candidaturas.php">Pré-candidaturas</a>
+    <a href="/admin/privacidade.php">Privacidade</a>
+    <a href="/admin/utilizadores.php">Utilizadores</a>
+    <a href="/admin/auditoria.php">Auditoria</a>
     <a href="/admin/logout.php">Terminar sessão</a>
   </nav>
 </aside>

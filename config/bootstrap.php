@@ -14,6 +14,23 @@ session_set_cookie_params([
     'samesite' => 'Strict',
 ]);
 session_start();
+
+if (isset($_SESSION['administrator'])) {
+    $idleLimit = 1800;
+    if (
+        isset($_SESSION['last_activity'])
+        && time() - (int) $_SESSION['last_activity'] > $idleLimit
+    ) {
+        $_SESSION = [];
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+            setcookie(session_name(), '', time() - 42000, $params['path'], $params['domain'], $params['secure'], $params['httponly']);
+        }
+        session_destroy();
+        session_start();
+    }
+    $_SESSION['last_activity'] = time();
+}
 require_once __DIR__ . '/database.php';
 
 function portal_url(string $name): string
@@ -102,4 +119,65 @@ function valid_text(string $value, int $min, int $max): bool
 {
     $length = mb_strlen(trim($value));
     return $length >= $min && $length <= $max;
+}
+
+function client_ip(): string
+{
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+    return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '0.0.0.0';
+}
+
+function audit_log(string $action, string $entityType, ?int $entityId = null, array $details = []): void
+{
+    if (!is_admin()) {
+        return;
+    }
+
+    $administrator = $_SESSION['administrator'];
+    try {
+        $statement = db()->prepare(
+            "INSERT INTO audit_log (administrator_id, action, entity_type, entity_id, details, ip_address)
+             VALUES (:administrator_id, :action, :entity_type, :entity_id, :details, :ip_address)"
+        );
+        $statement->execute([
+            'administrator_id' => (int) ($administrator['id'] ?? 0),
+            'action' => substr($action, 0, 80),
+            'entity_type' => substr($entityType, 0, 80),
+            'entity_id' => $entityId,
+            'details' => $details ? json_encode($details, JSON_UNESCAPED_UNICODE) : null,
+            'ip_address' => client_ip(),
+        ]);
+    } catch (PDOException $exception) {
+        error_log('Falha ao gravar auditoria: ' . $exception->getMessage());
+    }
+}
+
+function queue_notification(string $recipient, string $subject, string $body): void
+{
+    if (!filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
+        return;
+    }
+
+    try {
+        $statement = db()->prepare(
+            "INSERT INTO notification_queue (recipient, subject, body)
+             VALUES (:recipient, :subject, :body)"
+        );
+        $statement->execute([
+            'recipient' => $recipient,
+            'subject' => substr($subject, 0, 180),
+            'body' => $body,
+        ]);
+    } catch (PDOException $exception) {
+        error_log('Falha ao colocar notificação na fila: ' . $exception->getMessage());
+    }
+}
+
+function require_owner(): void
+{
+    require_admin();
+    if (strtolower((string) ($_SESSION['administrator']['role'] ?? 'administrator')) !== 'owner') {
+        http_response_code(403);
+        exit('Acesso reservado ao proprietário.');
+    }
 }

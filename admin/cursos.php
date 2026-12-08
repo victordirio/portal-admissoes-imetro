@@ -7,7 +7,7 @@ try{
   if(isset($_POST['delete'])){
    $id=(int)$_POST['delete'];
    $exists=db()->prepare("SELECT id FROM courses WHERE id=:id");$exists->execute(['id'=>$id]);
-   if($exists->fetch()){db()->prepare("DELETE FROM courses WHERE id=:id")->execute(['id'=>$id]);$message='Curso removido.';}
+   if($exists->fetch()){db()->prepare("DELETE FROM courses WHERE id=:id")->execute(['id'=>$id]);audit_log('delete','course',$id);$message='Curso removido.';}
    else{$errors[]='Curso não encontrado.';}
   }
   else{
@@ -25,8 +25,8 @@ try{
      $payload['id']=(int)$_POST['id'];
      $exists=db()->prepare("SELECT id FROM courses WHERE id=:id");$exists->execute(['id'=>$payload['id']]);
      if(!$exists->fetch()){$errors[]='Curso não encontrado.';}
-     else{$s=db()->prepare("UPDATE courses SET department_id=:department,name=:name,description=:description,duration=:duration,schedule=:schedule,admission_requirements=:requirements,status=:status WHERE id=:id");$s->execute($payload);$message='Curso actualizado.';}
-    }else{$s=db()->prepare("INSERT INTO courses(department_id,name,description,duration,schedule,admission_requirements,status) VALUES(:department,:name,:description,:duration,:schedule,:requirements,:status)");$s->execute($payload);$message='Curso criado.';}
+     else{$s=db()->prepare("UPDATE courses SET department_id=:department,name=:name,description=:description,duration=:duration,schedule=:schedule,admission_requirements=:requirements,status=:status WHERE id=:id");$s->execute($payload);audit_log('update','course',$payload['id']);$message='Curso actualizado.';}
+    }else{$s=db()->prepare("INSERT INTO courses(department_id,name,description,duration,schedule,admission_requirements,status) VALUES(:department,:name,:description,:duration,:schedule,:requirements,:status)");$s->execute($payload);audit_log('create','course',(int)db()->lastInsertId());$message='Curso criado.';}
    }
   }
  }

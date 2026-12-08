@@ -7,7 +7,17 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  verify_csrf();
  $email=trim((string)($_POST['email']??''));$password=(string)($_POST['password']??'');
  try{$statement=db()->prepare("SELECT * FROM administrators WHERE email=:email");$statement->execute(['email'=>$email]);$admin=$statement->fetch();
- if($admin && password_verify($password,$admin['password'])){session_regenerate_id(true);$_SESSION['administrator']=$admin;header('Location: /admin/index.php');exit;}else{$error='Credenciais inválidas.';}
+ $attempt=db()->prepare("SELECT COUNT(*) FROM login_attempts WHERE email=:email AND ip_address=:ip AND attempted_at >= (NOW() - INTERVAL 15 MINUTE)");
+ $attempt->execute(['email'=>$email,'ip'=>client_ip()]);
+ if((int)$attempt->fetchColumn()>=5){$error='Demasiadas tentativas. Aguarde 15 minutos.';}
+ elseif($admin && (int)($admin['active']??1)===1 && password_verify($password,$admin['password'])){
+  db()->prepare("UPDATE administrators SET last_login_at=NOW() WHERE id=:id")->execute(['id'=>(int)$admin['id']]);
+  db()->prepare("DELETE FROM login_attempts WHERE email=:email AND ip_address=:ip")->execute(['email'=>$email,'ip'=>client_ip()]);
+  session_regenerate_id(true);$_SESSION['administrator']=$admin;$_SESSION['last_activity']=time();audit_log('login','administrator',(int)$admin['id']);header('Location: /admin/index.php');exit;
+ }else{
+  db()->prepare("INSERT INTO login_attempts(email,ip_address) VALUES(:email,:ip)")->execute(['email'=>$email,'ip'=>client_ip()]);
+  $error='Credenciais inválidas.';
+ }
  }catch(PDOException $exception){$error='Base de dados indisponível.';}
 }
 ?>
