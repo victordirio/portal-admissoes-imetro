@@ -26,12 +26,12 @@ require_once __DIR__ . '/includes/header.php';
       </section>
     </div>
     <div class="notice">
-      <p>Para assuntos de candidatura, consulte também o <a href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">SISA</a>. Os contactos acima foram recolhidos da página inicial institucional; números de páginas antigas não foram combinados.</p>
+      <p>Os contactos acima foram recolhidos da página inicial institucional; números de páginas antigas não foram combinados. O formulário deste portal não submete candidaturas ao IMETRO.</p>
     </div>
     <div class="faq-list">
       <h2>Perguntas frequentes</h2>
-      <details><summary>Como posso confirmar uma inscrição?</summary><p>Consulte a sua informação directamente no SISA. O formulário deste portal é apenas demonstrativo.</p></details>
-      <details><summary>Onde consulto o processo de admissão?</summary><p>Leia o edital e o manual disponibilizados no site institucional e confirme datas e requisitos actuais no SISA.</p></details>
+      <details><summary>Como posso confirmar uma inscrição oficial?</summary><p>Contacte directamente o IMETRO. O formulário deste portal é apenas uma simulação.</p></details>
+      <details><summary>Onde consulto o processo de admissão?</summary><p>Leia o edital e o manual disponibilizados no site institucional e confirme datas e requisitos directamente com o IMETRO.</p></details>
     </div>
   </div></section>
 </main>

@@ -36,7 +36,7 @@ require_once __DIR__ . '/includes/header.php';
           <p class="department"><?= e($course['department']) ?></p>
           <div class="course-links">
             <a href="/public/curso.php?slug=<?= e($course['slug']) ?>">Ver curso</a>
-            <a href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">Inscrição oficial</a>
+            <a href="/public/precandidatura.php">Candidatura</a>
           </div>
         </article>
       <?php endforeach; ?>

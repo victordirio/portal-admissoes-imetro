@@ -1,10 +1,12 @@
 # Portal de Admissões IMETRO
 
-Portal académico desenvolvido para a disciplina de Programação Web I. Este projecto reúne informação sobre cursos e admissões e demonstra, de ponta a ponta, uma pré-candidatura e a sua gestão administrativa.
+> **Aviso:** Este projecto é um protótipo académico, exclusivamente para apresentação. Não está integrado com os sistemas do IMETRO e não aceita candidaturas oficiais. Utilize apenas dados fictícios; não publique nem utilize este portal para inscrições reais.
+
+Portal académico desenvolvido para a disciplina de Programação Web I. Este projecto reúne informação sobre cursos e admissões e demonstra, de ponta a ponta, um fluxo de candidatura aos exames de acesso e a sua gestão administrativa.
 
 ## A. Apresentação
 
-Quem procura estudar no IMETRO pode consultar os cursos, ler informações sobre o processo de admissão, acompanhar notícias e eventos e preencher uma pré-candidatura demonstrativa. A pré-candidatura fica guardada na base de dados local; não é enviada ao SISA nem substitui uma candidatura oficial.
+Quem procura estudar no IMETRO pode consultar os cursos, ler informações sobre o processo de admissão, acompanhar notícias e eventos e percorrer um fluxo de candidatura de exemplo. Os registos são armazenados apenas na base de dados da aplicação e não são enviados ao IMETRO nem a sistemas oficiais.
 
 O administrador entra no backoffice para gerir cursos, notícias e eventos, consultar candidaturas e actualizar o estado de cada registo.
 
@@ -14,7 +16,7 @@ O administrador entra no backoffice para gerir cursos, notícias e eventos, cons
 |---|---|
 | HTML5 | Estrutura das páginas e dos formulários. |
 | CSS3 | Apresentação visual e adaptação a diferentes ecrãs. |
-| JavaScript | Interacções do menu, formulários e pré-candidatura. O projecto não depende de jQuery. |
+| JavaScript | Interacções do menu, formulários e candidatura demonstrativa. O projecto não depende de jQuery. |
 | PHP 8.3 | Páginas dinâmicas, validação e operações do backoffice. |
 | MariaDB 11 (compatível com MySQL) | Guarda cursos, notícias, eventos, administradores e candidaturas. |
 | Apache | Serve as páginas PHP e aplica as regras de acesso do projecto. |
@@ -101,7 +103,7 @@ O Compose publica a aplicação na porta local **8000**, ligada apenas à própr
 - Backoffice: <http://localhost:8000/admin/index.php>
 - Autenticação administrativa: <http://localhost:8000/admin/login.php>
 - Cursos: <http://localhost:8000/public/cursos.php>
-- Pré-candidatura: <http://localhost:8000/public/precandidatura.php>
+- Candidatura: <http://localhost:8000/public/precandidatura.php>
 
 ## G. Credenciais demonstrativas
 
@@ -120,7 +122,7 @@ São credenciais públicas, destinadas exclusivamente à demonstração académi
 
 - Consulta e pesquisa de licenciaturas e respectivos detalhes.
 - Informação sobre o processo de admissão e documentação institucional.
-- Pré-candidatura demonstrativa, com validação e gravação local.
+- Candidatura demonstrativa aos exames de acesso, com validação por etapas e gravação local.
 - Consulta de notícias e eventos publicados.
 - Contactos institucionais e ligações para serviços externos.
 
@@ -175,8 +177,8 @@ docker compose ps
 - Execute `docker compose exec -T web php database/process-notifications.php` para processar a fila de notificações. Active `NOTIFICATION_ENABLED=true` no `.env`.
 - Em Windows PowerShell, execute `.\scripts\backup-database.ps1` para criar uma cópia da base de dados em `backups/`.
 - Para restaurar uma cópia: `.\scripts\restore-database.ps1 -BackupFile .\backups\imetro-AAAAMMdd-HHmmss.sql`.
-- Execute `docker compose exec -T web php database/purge-expired-data.php` para apagar pré-candidaturas após o período configurado em `DATA_RETENTION_DAYS`.
-- O administrador pode exportar pré-candidaturas em CSV e tratar pedidos de exportação ou eliminação em Privacidade.
+- Execute `docker compose exec -T web php database/purge-expired-data.php` para apagar candidaturas demonstrativas após o período configurado em `DATA_RETENTION_DAYS`.
+- O administrador pode exportar candidaturas demonstrativas em CSV e tratar pedidos de exportação ou eliminação em Privacidade.
 - O proprietário pode criar contas administrativas, desactivar contas e consultar a auditoria das ações críticas.
 
 ## Segurança e ficheiros locais

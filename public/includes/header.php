@@ -8,7 +8,7 @@ if (!isset($pageTitle)) $pageTitle = 'Portal de Admissões';
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082F55">
   <title><?= e($pageTitle) ?> | Portal de Admissões IMETRO</title>
-  <meta name="description" content="Informação sobre licenciaturas e admissão no IMETRO. A inscrição oficial é feita no SISA.">
+  <meta name="description" content="Consulte as licenciaturas e preencha o formulário de candidatura aos exames de acesso do Portal de Admissões IMETRO.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -37,8 +37,8 @@ if (!isset($pageTitle)) $pageTitle = 'Portal de Admissões';
       <a href="/public/admissao.php#documentos">Editais e documentos</a>
       <a href="/public/index.php#perguntas">Perguntas frequentes</a>
       <a href="/public/contactos.php">Contactos</a>
-      <a href="/public/precandidatura.php">Pré-candidatura</a>
-      <a class="button button-primary" href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">Inscrição online</a>
+      <a href="/public/precandidatura.php">Candidatura</a>
+      <a class="button button-primary" href="/public/precandidatura.php">Preencher candidatura</a>
     </nav>
   </div>
 </header>

@@ -35,9 +35,9 @@ require_once __DIR__ . '/includes/header.php';
   <section class="section"><div class="container">
     <div class="form-panel">
       <h2>Utilização dos dados</h2>
-      <p>Este portal utiliza dados submetidos na pré-candidatura exclusivamente para demonstrar o fluxo académico e permitir a gestão administrativa local. Os dados não são enviados ao IMETRO nem ao SISA.</p>
+      <p>Este portal utiliza os dados submetidos na candidatura demonstrativa exclusivamente para percorrer o fluxo de exemplo e permitir a gestão administrativa local. Os dados não são enviados ao IMETRO nem a sistemas oficiais.</p>
       <h2>Finalidade e retenção</h2>
-      <p>A informação é utilizada para demonstrar uma pré-candidatura e pode ser consultada pelo administrador durante o período de demonstração. Quando não for necessária, deve ser eliminada pelo backoffice ou mediante pedido abaixo.</p>
+      <p>A informação é utilizada para demonstrar uma candidatura e pode ser consultada pelo administrador durante o período de demonstração. Quando não for necessária, deve ser eliminada pelo backoffice ou mediante pedido abaixo.</p>
       <h2>Direitos e pedidos</h2>
       <p>Pode solicitar uma exportação ou eliminação dos dados associados ao seu email. Os pedidos ficam sujeitos a confirmação de identidade.</p>
       <?php if ($message): ?><div class="alert alert-success"><?= e($message) ?></div><?php endif; ?>
@@ -45,7 +45,7 @@ require_once __DIR__ . '/includes/header.php';
       <form method="post">
         <?= csrf_field() ?>
         <div class="form-grid">
-          <div class="full"><label for="privacy_email">Email utilizado na pré-candidatura</label><input id="privacy_email" name="email" type="email" required></div>
+          <div class="full"><label for="privacy_email">Email utilizado na candidatura demonstrativa</label><input id="privacy_email" name="email" type="email" required></div>
           <div class="full"><label for="request_type">Tipo de pedido</label><select id="request_type" name="request_type" required><option value="">Selecione</option><option value="export">Exportar os meus dados</option><option value="delete">Eliminar os meus dados</option></select></div>
         </div>
         <button class="button button-primary" type="submit">Submeter pedido</button>

@@ -6,10 +6,10 @@ require_once __DIR__ . '/includes/header.php';
 <main id="conteudo">
   <header class="page-hero"><div class="container"><h1>Processo de admissão</h1></div></header>
   <section class="section"><div class="container">
-    <p class="section-intro">A inscrição oficial indicada pelo IMETRO é realizada no SISA. Este portal não substitui esse sistema.</p>
+    <p class="section-intro">Preencha o formulário de candidatura aos exames de acesso neste portal.</p>
     <div class="notice">
       <strong>Datas e requisitos para 2026/2027 por confirmar</strong>
-      <p>Não utilize taxas, datas ou requisitos de páginas antigas como informação válida para o ano lectivo actual. Confirme cada condição no edital e no SISA antes de iniciar a inscrição.</p>
+      <p>Este portal não tem confirmação actualizada de taxas, datas, documentos ou requisitos. Consulte o edital e confirme cada condição directamente junto do IMETRO antes de efectuar uma inscrição oficial.</p>
     </div>
     <h2>Informação para candidatos</h2>
     <p class="section-intro">Consulte os canais oficiais para confirmar os passos e documentos necessários para a sua candidatura.</p>
@@ -31,8 +31,8 @@ require_once __DIR__ . '/includes/header.php';
     </div>
     <h2 id="documentos">Documentos e inscrição</h2>
     <div class="resource-list">
-      <a class="resource-card" href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">
-        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span><strong>Inscrição online no SISA</strong><small>Canal oficial indicado pelo site institucional.</small></span>
+      <a class="resource-card" href="/public/precandidatura.php">
+      <i class="fa-solid fa-file-pen" aria-hidden="true"></i><span><strong>Formulário de candidatura</strong><small>A simulação está disponível neste portal. Utilize dados fictícios.</small></span>
       </a>
       <a class="resource-card" href="http://www.imetroangola.com/Editaldoexame.pdf" target="_blank" rel="noopener noreferrer">
         <i class="fa-regular fa-file-lines" aria-hidden="true"></i><span><strong>Edital do exame de acesso</strong><small>Ligação oficial; confirme no documento o ano lectivo e a validade.</small></span>
@@ -41,9 +41,9 @@ require_once __DIR__ . '/includes/header.php';
         <i class="fa-regular fa-file-pdf" aria-hidden="true"></i><span><strong>Manual do exame</strong><small>Material ligado a partir do site institucional.</small></span>
       </a>
     </div>
-    <h2>Pré-candidatura demonstrativa</h2>
-    <p>O formulário local serve apenas para demonstrar um fluxo de cinco etapas. Não constitui uma candidatura, não envia dados ao IMETRO ou ao SISA e não confirma uma vaga.</p>
-    <a class="button button-secondary" href="/public/precandidatura.php">Testar o formulário demonstrativo</a>
+    <h2>Candidatura aos exames de acesso</h2>
+    <p>Preencha o formulário, escolha uma licenciatura e reveja a informação antes de concluir. Esta simulação não submete uma candidatura oficial ao IMETRO.</p>
+    <a class="button button-primary" href="/public/precandidatura.php">Iniciar candidatura</a>
   </div></section>
 </main>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

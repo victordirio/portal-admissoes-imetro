@@ -28,7 +28,7 @@ if ($slug !== '') {
       }
     }
   } catch (PDOException $exception) {
-    $dbError = 'A base de dados não está disponível. Pode consultar esta licenciatura, mas não iniciar o formulário demonstrativo.';
+    $dbError = 'A base de dados não está disponível. Pode consultar esta licenciatura, mas não submeter uma candidatura.';
   }
 }
 
@@ -38,7 +38,7 @@ if ($course) {
     $statement->execute(['name' => $course['name']]);
     $courseId = (int) ($statement->fetchColumn() ?: 0);
   } catch (PDOException $exception) {
-    $dbError = 'A base de dados não está disponível. Pode consultar esta licenciatura, mas não iniciar o formulário demonstrativo.';
+    $dbError = 'A base de dados não está disponível. Pode consultar esta licenciatura, mas não submeter uma candidatura.';
   }
 }
 
@@ -56,10 +56,10 @@ require_once __DIR__ . '/includes/header.php';
       <p class="department"><?= e($course['department']) ?></p>
       <div class="course-detail">
         <p>A página institucional consultada apresenta esta licenciatura no catálogo. A descrição académica, duração, regime e requisitos devem ser confirmados junto do IMETRO.</p>
-        <p>Para informações oficiais sobre inscrições, documentos e calendário, consulte o SISA e o edital publicado no site institucional.</p>
+        <p>Esta página não confirma requisitos, documentos ou calendário oficial. Consulte o edital do exame e confirme as condições directamente junto do IMETRO.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">Inscrição oficial no SISA</a>
-          <?php if ($courseId > 0): ?><a class="button button-secondary" href="/public/precandidatura.php?course=<?= $courseId ?>">Testar pré-candidatura</a><?php endif; ?>
+          <?php if ($courseId > 0): ?><a class="button button-primary" href="/public/precandidatura.php?course=<?= $courseId ?>">Candidatar-se a esta licenciatura</a><?php endif; ?>
+          <a class="button button-secondary" href="/public/admissao.php">Processo de admissão</a>
         </div>
       </div>
     <?php else: ?>

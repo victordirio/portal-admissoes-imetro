@@ -9,7 +9,7 @@ require_once __DIR__ . '/includes/header.php';
   <header class="page-hero"><div class="container"><h1>Notícias e comunicados</h1></div></header>
   <section class="section"><div class="container">
     <?php if(!empty($dbError)): ?><div class="alert alert-error"><?=e($dbError)?></div><?php endif; ?>
-    <div class="notice"><p>Os comunicados apresentados nesta página são geridos no backoffice do protótipo. Confirme datas, requisitos e editais nos canais institucionais antes de tomar decisões.</p><p><a href="<?= e(portal_url('institutional')) ?>" target="_blank" rel="noopener noreferrer">Consultar o site institucional</a> · <a href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">Abrir o SISA</a></p></div>
+    <div class="notice"><p>Os comunicados apresentados nesta página são geridos no backoffice do protótipo. Confirme datas, requisitos e editais directamente com a instituição antes de tomar decisões.</p><p><a href="<?= e(portal_url('institutional')) ?>" target="_blank" rel="noopener noreferrer">Consultar o site institucional</a></p></div>
     <h2>Destaques institucionais</h2>
     <p class="section-intro">Fotografias de eventos e iniciativas académicas do IMETRO.</p>
     <div class="photo-grid photo-grid-two">

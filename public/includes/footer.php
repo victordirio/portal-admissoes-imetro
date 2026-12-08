@@ -18,12 +18,12 @@
       <div>
         <h3>Ligações institucionais</h3>
         <p><a href="<?= e(portal_url('institutional')) ?>" target="_blank" rel="noopener noreferrer">Site institucional</a></p>
-        <p><a href="<?= e(portal_url('sisa')) ?>" target="_blank" rel="noopener noreferrer">Inscrição oficial no SISA</a></p>
+        <p><a href="/public/precandidatura.php">Candidatura</a></p>
         <p><a href="https://wa.me/244997438199" target="_blank" rel="noopener noreferrer">WhatsApp institucional</a></p>
       </div>
     </div>
     <div class="footer-bottom">
-      Este portal é demonstrativo e não substitui o SISA. Confirme datas, requisitos e documentos nos canais institucionais.
+      Confirme datas, requisitos e documentos directamente com a instituição.
     </div>
   </div>
 </footer>
